@@ -7,3 +7,5 @@ node_modules/
 tmp/
 assets/honda-sport-bike.png
 assets/workshop-motorcycles.png
+
+output/

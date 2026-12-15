@@ -1,13 +1,11 @@
 # Ambady Motors
 
-Serve this folder with any static host, or run `python3 -m http.server 8080` and visit http://localhost:8080.
+A static HTML, CSS and vanilla JavaScript website with service preselection, structured WhatsApp booking, a direct Google review link, local business schema and an India-time opening-hours badge.
 
-The supplied phone number +91 92493 44804 is configured in app.js, contact links and structured data. Test WhatsApp receipt and calling before launch. Confirm the street address, business hours, service promises and location pin with the owner. Hours are deliberately unverified; add an Asia/Kolkata opening-hours schedule and live status once confirmed. The map is a decorative placeholder with a Google Maps search link, not an exact location pin.
+Preview with `python3 -m http.server 8080 --bind 127.0.0.1`, then visit http://127.0.0.1:8080. Use HTTP rather than opening index.html as a file because JavaScript uses ES modules.
 
-Semantic HTML, custom responsive CSS, inline motorcycle illustration and SVG icons, vanilla ES module, Tailwind CDN with custom configuration, and AutoRepair structured data. No build tooling required. External dependencies: Tailwind CDN and optional Google Fonts (system fallbacks supplied). For maximum production performance, replace the Tailwind runtime CDN with compiled CSS; the custom stylesheet already provides the complete layout. Lighthouse scores require measurement on the deployed host and are not guaranteed.
+No packages, build step, runtime CDN or external fonts are required. Inter and Barlow Condensed are served locally; licenses are in assets/fonts. Responsive WebP images keep mobile downloads small.
 
-## Phase 4 — Location and SEO
+Production: https://ambadymotors.online/ . GitHub main deploys automatically through Vercel. Publish index.html, styles.css, app.js, hours.js, favicon.svg, robots.txt, sitemap.xml, 404.html and the referenced assets, preserving directory structure. See QA.md for validation and remaining device-level checks.
 
-Location content uses the supplied locality only. Replace the Google Maps search URL with the confirmed business place link and add a street address when verified. The decorative area preview is explicitly labelled, and hours remain unconfirmed. After obtaining confirmed hours, add `openingHoursSpecification` to the JSON-LD and use the same schedule for the hours table and live header badge (Asia/Kolkata timezone). Add the final deployment URL as a canonical URL, `og:url`, and schema `url` after hosting is chosen. No coordinates, phone number or business hours have been invented.
-
-Listing address and regular hours are now configured from the supplied Google listing. The live badge uses Asia/Kolkata, refreshes every 30 seconds and does not account for exceptional holiday closures. Include hours.js with the published files.
+The workshop phone and regular hours are configured from owner-provided information and the Google listing. Exceptional holiday hours are not tracked. Browser testing verifies call links and WhatsApp handoff without placing calls or sending messages.

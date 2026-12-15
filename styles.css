@@ -1,3 +1,5 @@
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500 800;font-display:swap;src:url('assets/fonts/barlow-condensed-600.woff2') format('woff2')}
+@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url('assets/fonts/inter-latin.woff2') format('woff2')}
 /* Static base styles replacing the Tailwind browser runtime. */
 *,::before,::after{box-sizing:border-box;border:0 solid currentColor}
 html{line-height:1.5;-webkit-text-size-adjust:100%;font-family:Inter,system-ui,sans-serif}
@@ -149,3 +151,5 @@ header .menu-toggle{flex-shrink:0}
 @media(max-width:767px){.location-card{min-height:420px;padding:24px;gap:28px}.location-card-main h3{font-size:38px}.location-card-bottom{gap:12px}.location-card-bottom .button{flex:1}.location-coordinate{font-size:7px}}
 
 .logo-crop{aspect-ratio:5.86;background:transparent}.logo-crop img{position:static;width:100%;height:100%;object-fit:contain;max-width:100%}
+
+.hero-note,.copyright,footer .eyebrow,.brands .eyebrow{color:#919eaf}.service-number{color:#7f8a9b}
