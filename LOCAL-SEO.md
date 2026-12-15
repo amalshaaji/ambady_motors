@@ -7,7 +7,7 @@ Canonical business information:
 - Phone: +91 92493 44804
 - Website: https://ambadymotors.online/
 - Hours: Monday–Saturday 10 AM–7:30 PM; Sunday closed
-- Google Maps: https://www.google.com/maps?cid=6635399155592413671
+- Google Maps: https://share.google/SjlBtR5XhE4oxuc8A
 
 The website schema links to the confirmed Google Maps entity through hasMap and sameAs. The workshop section includes a lazy-loaded interactive Google map.
 
