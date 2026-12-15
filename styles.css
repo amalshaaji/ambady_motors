@@ -159,3 +159,5 @@ header .menu-toggle{flex-shrink:0}
 .hero-photo .hero-bike-photo{object-position:center 55%;filter:brightness(.85) contrast(1.04)}@media(max-width:767px){.hero-photo .hero-bike-photo{object-position:center 53%}}
 
 .hero-photo .hero-bike-photo{object-position:center 53%;filter:brightness(.85) contrast(1.04)}@media(max-width:767px){.hero-photo .hero-bike-photo{object-position:center 52%}}
+
+.hero-photo .hero-bike-photo{object-position:center 48%;filter:brightness(.95) contrast(1.03)}@media(max-width:767px){.hero-photo .hero-bike-photo{object-position:center 46%}}
