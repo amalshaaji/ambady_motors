@@ -5,10 +5,10 @@ const weekdayFormatter = new Intl.DateTimeFormat('en-US', {
 export function getWorkshopStatus(date = new Date()) {
  const parts = Object.fromEntries(weekdayFormatter.formatToParts(date).map(part => [part.type, part.value]));
  const minute = Number(parts.hour) * 60 + Number(parts.minute);
- const closing = parts.weekday === 'Sun' ? null : parts.weekday === 'Sat' ? 17 * 60 : 19 * 60 + 30;
+ const closing = parts.weekday === 'Sun' ? null : 19 * 60 + 30;
  const isOpen = closing !== null && minute >= 600 && minute < closing;
  let label;
- if (isOpen) label = `Open now · Until ${parts.weekday === 'Sat' ? '5 PM' : '7:30 PM'}`;
+ if (isOpen) label = 'Open now · Until 7:30 PM';
  else if (closing !== null && minute < 600) label = 'Closed · Opens 10 AM';
  else if (parts.weekday === 'Sat') label = 'Closed · Opens Monday 10 AM';
  else label = 'Closed · Opens tomorrow 10 AM';
