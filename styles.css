@@ -99,8 +99,8 @@ header .menu-toggle{flex-shrink:0}
 @media(max-width:767px){header .supplied-logo{width:155px}header .button.small{font-size:10px;padding:11px 12px}header .menu-toggle{margin-left:8px;min-width:40px}footer .supplied-logo{width:240px}}
 @media(max-width:360px){header .supplied-logo{width:130px}}
 
-.status[data-open="true"] i{background:#4ade80}
-.status[data-open="false"] i{background:#94a3b8}
+.status[data-open="true"] i{background:#4ade80;box-shadow:0 0 8px #4ade8040}
+.status[data-open="false"] i{background:#ff4545;box-shadow:0 0 8px #ff454540}
 @media(max-width:1000px){.header-actions .status{display:none}}
 
 .review-section{display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:center;border-top:1px solid #ffffff14}.review-section .muted{max-width:530px}.review-action{text-align:right}@media(max-width:767px){.review-section{grid-template-columns:1fr}.review-action{text-align:left}}
