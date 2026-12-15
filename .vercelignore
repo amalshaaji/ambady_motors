@@ -1,0 +1,7 @@
+*.md
+*.zip
+.git
+.DS_Store
+tmp
+assets/honda-sport-bike.png
+assets/workshop-motorcycles.png
