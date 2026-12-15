@@ -94,3 +94,12 @@ setInterval(updateWorkshopStatus, 30000);
 document.addEventListener('visibilitychange', () => {
  if (!document.hidden) updateWorkshopStatus();
 });
+
+// Service links remain normal booking anchors without JavaScript.
+document.querySelectorAll('.service-card[data-service]').forEach(card => {
+ card.addEventListener('click', () => {
+  serviceSelect.value = card.dataset.service;
+  updatePreview();
+  modelInput.focus({ preventScroll: true });
+ });
+});
