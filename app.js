@@ -96,7 +96,7 @@ document.addEventListener('visibilitychange', () => {
 });
 
 // Service links remain normal booking anchors without JavaScript.
-document.querySelectorAll('.service-card[data-service]').forEach(card => {
+document.querySelectorAll('[data-service]:not(button)').forEach(card => {
  card.addEventListener('click', () => {
   serviceSelect.value = card.dataset.service;
   updatePreview();
