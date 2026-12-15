@@ -10,7 +10,8 @@ const phoneConfigured = /^[1-9]\d{7,14}$/.test(WORKSHOP_PHONE);
 
 function buildMessage() {
  const data = new FormData(bookingForm);
- return `Hello Ambady Motors! I'd like to enquire about a service.\n\nBike category: ${data.get('category')}\nBike model: ${String(data.get('model')).trim() || '(please enter your model)'}\nService: ${data.get('service')}\n\nPlease confirm availability, an estimate and a suitable time to visit.`;
+ const complaints = String(data.get('complaints') || '').trim();
+ return `Hello Ambady Motors! I'd like to enquire about a service.\n\nBike category: ${data.get('category')}\nBike model: ${String(data.get('model')).trim() || '(please enter your model)'}\nService: ${data.get('service')}${complaints ? `\nOther complaints: ${complaints}` : ''}\n\nPlease confirm availability, an estimate and a suitable time to visit.`;
 }
 function updatePreview() {
  document.querySelector('#message-preview').textContent = buildMessage();
