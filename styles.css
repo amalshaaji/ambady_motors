@@ -194,3 +194,7 @@ header .menu-toggle{flex-shrink:0}
 .faq-section{display:grid;grid-template-columns:5fr 7fr;gap:8%;border-top:1px solid #ffffff14}.faq-intro .muted{font-size:13px;margin:20px 0}.faq-list details{border-bottom:1px solid #ffffff18}.faq-list details:first-child{border-top:1px solid #ffffff18}.faq-list summary{padding:22px 28px 22px 0;min-height:60px;font-size:13px;font-weight:500;line-height:1.7;cursor:pointer}.faq-list details[open] summary{color:#ff7777}.faq-list details p{color:#acb8c8;font-size:12px;line-height:1.9;margin:0 0 24px}@media(max-width:767px){.faq-section{grid-template-columns:minmax(0,1fr);gap:30px}.faq-intro h2{font-size:40px}}
 
 .workshop-map-embed{display:block;width:100%;height:280px;border:1px solid #ffffff18;border-radius:8px;background:#131822;color-scheme:normal}@media(max-width:767px){.workshop-map-embed{height:240px}}
+
+/* Hide the mobile contact bar; booking remains available in the header. */
+.mobile-bar{display:none!important}
+@media(max-width:767px){footer{padding-bottom:28px}}
