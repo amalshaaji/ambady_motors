@@ -198,3 +198,5 @@ header .menu-toggle{flex-shrink:0}
 /* Hide the mobile contact bar; booking remains available in the header. */
 .mobile-bar{display:none!important}
 @media(max-width:767px){footer{padding-bottom:28px}}
+
+@media(max-width:767px){.hero-centered h1{font-size:clamp(36px,11.5vw,80px);line-height:.98;letter-spacing:-.5px}}
