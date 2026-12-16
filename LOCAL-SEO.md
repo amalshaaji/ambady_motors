@@ -3,7 +3,7 @@
 Canonical business information:
 
 - Name: Ambady Motors
-- Address: Thiruvambady, Vellakkinar, Alappuzha, Kerala 688001
+- Address: Thiruvambady, Alappuzha, Kerala 688001
 - Phone: +91 92493 44804
 - Website: https://ambadymotors.online/
 - Hours: Monday–Saturday 10 AM–7:30 PM; Sunday closed
