@@ -200,3 +200,5 @@ header .menu-toggle{flex-shrink:0}
 @media(max-width:767px){footer{padding-bottom:28px}}
 
 @media(max-width:767px){.hero-centered h1{font-size:clamp(36px,11.5vw,80px);line-height:.98;letter-spacing:-.5px}}
+
+.hero-centered h1{font-size:clamp(48px,7.2vw,108px)}@media(max-width:767px){.hero-centered h1{font-size:clamp(30px,8.9vw,66px);line-height:1.05;letter-spacing:-.4px}}
