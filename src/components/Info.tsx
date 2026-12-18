@@ -181,7 +181,7 @@ export function Footer() {
         </p>
       </div>
       <p className="footer-word" aria-hidden="true">
-        Ambady
+        Ambady Motors
       </p>
       <nav aria-label="Footer" className="footer-nav">
         {[

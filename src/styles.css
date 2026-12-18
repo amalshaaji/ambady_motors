@@ -1034,7 +1034,7 @@ textarea.field {
   margin: 40px 0 24px;
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: clamp(90px, 23vw, 360px);
+  font-size: clamp(44px, 12.6vw, 200px);
   line-height: 0.8;
   letter-spacing: -0.06em;
   text-align: center;
