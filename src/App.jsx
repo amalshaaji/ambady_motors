@@ -234,11 +234,6 @@ export default function App() {
         <section id="why-ambady" className="section standards" aria-labelledby="standards-title">
           <div className="standards-media" aria-hidden="true">
             <img src="/assets/sports-motorcycles.webp" srcSet="/assets/sports-motorcycles-mobile.webp 460w, /assets/sports-motorcycles.webp 687w" sizes="(max-width: 900px) 92vw, 34vw" alt="" width="687" height="1031" loading="lazy" />
-            <span className="standards-badge">
-              <b>₹250</b>
-              OBD scan from
-              <small>incl. labour &amp; tax</small>
-            </span>
           </div>
           <div className="standards-body">
             <Eyebrow>Alappuzha service standards</Eyebrow>

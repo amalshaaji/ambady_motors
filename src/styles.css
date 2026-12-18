@@ -841,24 +841,6 @@ h1 em {
   inset: 0;
   background: linear-gradient(to top, rgb(9 9 11 / 0.85), transparent 45%);
 }
-.standards-badge {
-  position: absolute;
-  left: 22px;
-  bottom: 22px;
-  z-index: 1;
-  display: grid;
-  font-size: 13px;
-  color: #d8d9dc;
-}
-.standards-badge b {
-  font-family: var(--display);
-  font-size: 76px;
-  line-height: 0.9;
-  color: var(--red);
-}
-.standards-badge small {
-  color: var(--muted);
-}
 .standards-body .lead {
   margin: 24px 0 44px;
 }
