@@ -40,7 +40,6 @@ function useSmoothScroll() {
 
 export default function App() {
   const modelRef = useRef<HTMLInputElement>(null);
-  const progress = useRef<HTMLDivElement>(null);
   const [checked, setChecked] = useState<string[]>(['General service']);
 
   useEffect(() => {
@@ -53,7 +52,6 @@ export default function App() {
   useGSAP(() => {
     const mm = gsap.matchMedia();
     mm.add(MOTION_OK, () => {
-      gsap.to(progress.current, { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } });
       gsap.from('.footer-word', { yPercent: 60, opacity: 0, duration: 1.4, ease: THROTTLE, scrollTrigger: { trigger: '.footer-word', start: 'top 95%', once: true } });
     });
     return () => mm.revert();
@@ -72,7 +70,6 @@ export default function App() {
         Skip to content
       </a>
       <Preloader />
-      <div ref={progress} className="fixed inset-x-0 top-0 z-[60] h-0.5 origin-left scale-x-0 bg-gradient-to-r from-racing to-redline" aria-hidden="true" />
       <Header />
       <main id="main">
         <Hero />

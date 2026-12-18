@@ -514,6 +514,12 @@ textarea.field {
 :root {
   --pad-c: clamp(16px, 2.8vw, 40px);
 }
+@media (min-width: 768px) and (max-width: 1279px) {
+  .corner.tl,
+  .corner.tr {
+    top: 108px;
+  }
+}
 @media (max-width: 767px) {
   .corner.tl,
   .corner.tr {
@@ -521,41 +527,108 @@ textarea.field {
   }
 }
 
-/* ---------- Header: floating nav block ---------- */
+/* ---------- Header: floating bar built around the logo ---------- */
 .site-header {
   position: fixed;
-  top: 24px;
+  top: 20px;
   left: 50%;
   z-index: 50;
-  width: min(320px, calc(100vw - 32px));
+  width: min(720px, calc(100vw - 24px));
   transform: translateX(-50%);
+  transition: top 0.5s var(--throttle);
 }
 .nav-bar {
+  position: relative;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  height: 54px;
-  padding: 0 8px 0 14px;
-  background: #1f2121;
+  gap: 18px;
+  height: 68px;
+  padding: 0 10px 0 22px;
+  background: #0b0b0b;
+  border: 1px solid #2b2e2e;
+  box-shadow: 0 18px 40px -20px rgb(0 0 0 / 0.6);
+  transition: height 0.5s var(--throttle);
+}
+.nav-logo {
+  flex: none;
+  display: block;
+  width: 210px;
+  transition: width 0.5s var(--throttle);
+}
+.nav-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  mix-blend-mode: lighten;
+}
+.nav-status {
+  margin: 0 0 0 auto;
+  padding-left: 18px;
+  height: 28px;
+  border-left: 1px solid #2b2e2e;
+}
+.nav-book {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 18px;
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--color-racing);
+  transition: background 0.3s;
+}
+.nav-book span {
+  transition: transform 0.45s var(--throttle);
+}
+.nav-book:hover {
+  background: #fff;
+  color: #0b0b0b;
+}
+.nav-book:hover span {
+  transform: translate(3px, -3px);
+}
+.nav-progress {
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  bottom: -1px;
+  height: 2px;
+  background: var(--color-racing);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.site-header.is-compact {
+  top: 12px;
+}
+.is-compact .nav-bar {
+  height: 56px;
+}
+.is-compact .nav-logo {
+  width: 168px;
 }
 .menu-toggle {
   position: relative;
-  width: 40px;
-  height: 40px;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #2b2e2e;
 }
 .menu-toggle span {
   position: absolute;
-  left: 11px;
-  right: 11px;
-  height: 1px;
+  left: 12px;
+  right: 12px;
+  height: 1.5px;
   background: #fafafa;
   transition: transform 0.45s var(--throttle);
 }
 .menu-toggle span:first-child {
-  top: 17px;
+  top: 18px;
 }
 .menu-toggle span:last-child {
-  top: 23px;
+  top: 24px;
 }
 .is-open .menu-toggle span:first-child {
   transform: translateY(3px) rotate(45deg);
@@ -565,9 +638,12 @@ textarea.field {
 }
 .nav-panel {
   display: grid;
-  padding: 8px 14px 16px;
-  background: #1f2121;
-  border-top: 1px solid #343737;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 28px;
+  padding: 12px 22px 18px;
+  background: #0b0b0b;
+  border: 1px solid #2b2e2e;
+  border-top: 0;
   clip-path: inset(0 0 100% 0);
   visibility: hidden;
   transition: clip-path 0.6s var(--throttle), visibility 0.6s;
@@ -580,13 +656,13 @@ textarea.field {
   display: flex;
   align-items: baseline;
   gap: 14px;
-  padding: 10px 0;
-  font-size: 20px;
+  padding: 12px 0;
+  font-size: 22px;
   font-weight: 500;
   letter-spacing: -0.01em;
   text-transform: uppercase;
   color: #f4f4f4;
-  border-bottom: 1px solid #2b2e2e;
+  border-bottom: 1px solid #222525;
   transition: color 0.3s, padding 0.4s var(--throttle);
 }
 .nav-panel a span {
@@ -597,11 +673,51 @@ textarea.field {
   color: var(--color-racing);
   padding-left: 6px;
 }
+.nav-panel-foot {
+  grid-column: 1 / -1;
+  margin-top: 14px;
+  font: 500 11px/1.4 var(--font-mono);
+  text-transform: uppercase;
+  color: #8b8f8f;
+}
+@media (max-width: 767px) {
+  .nav-bar .nav-status {
+    display: none;
+  }
+  .nav-bar {
+    gap: 10px;
+    height: 60px;
+    padding-left: 14px;
+  }
+  .nav-logo {
+    width: 150px;
+    margin-right: auto;
+  }
+  .is-compact .nav-logo {
+    width: 136px;
+  }
+  .nav-book {
+    height: 40px;
+    padding: 0 12px;
+  }
+  .menu-toggle {
+    width: 40px;
+    height: 40px;
+  }
+  .menu-toggle span:first-child {
+    top: 16px;
+  }
+  .menu-toggle span:last-child {
+    top: 22px;
+  }
+  .nav-panel {
+    grid-template-columns: 1fr;
+  }
+}
 .status {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin-top: 14px;
   font: 500 11px/1 var(--font-mono);
   text-transform: uppercase;
   color: #a9adad;
