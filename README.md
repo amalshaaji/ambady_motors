@@ -1,11 +1,31 @@
 # Ambady Motors
 
-A static HTML, CSS and vanilla JavaScript website with service preselection, structured WhatsApp booking, a direct Google review link, local business schema and an India-time opening-hours badge.
+The workshop website for Ambady Motors, built with Vite, React, GSAP and components adapted from React Bits (SplitText, SpotlightCard, ClickSpark, Magnet and LogoLoop in `src/components/reactbits`).
 
-Preview with `python3 -m http.server 8080 --bind 127.0.0.1`, then visit http://127.0.0.1:8080. Use HTTP rather than opening index.html as a file because JavaScript uses ES modules.
+The page is pre-rendered to static HTML at build time, so every heading, FAQ and business detail is in `dist/index.html` for search engines and visitors without JavaScript. React then hydrates the page for the booking form, opening-hours badge and animations. All motion is turned off for visitors who prefer reduced motion.
 
-No packages, build step, runtime CDN or external fonts are required. Inter and Barlow Condensed are served locally; licenses are in assets/fonts. Responsive WebP images keep mobile downloads small.
+## Develop
 
-Production: https://ambadymotors.online/ . GitHub main deploys automatically through Vercel. Publish index.html, styles.css, app.js, hours.js, favicon.svg, robots.txt, sitemap.xml, 404.html and the referenced assets, preserving directory structure. See QA.md for validation and remaining device-level checks.
+```bash
+npm install
+npm run dev
+```
 
-The workshop phone and regular hours are configured from owner-provided information and the Google listing. Exceptional holiday hours are not tracked. Browser testing verifies call links and WhatsApp handoff without placing calls or sending messages.
+## Build and preview
+
+```bash
+npm run build
+npm run preview
+```
+
+`npm run build` builds the client, renders the app on the server and writes the result into `dist/index.html` (see `scripts/prerender.mjs`).
+
+## Where things live
+
+- `index.html`: page template with SEO metadata and the LocalBusiness/FAQ JSON-LD.
+- `src/lib/data.js`: phone number, links, services, brands and FAQ text. Keep FAQ text in step with the JSON-LD.
+- `src/lib/hours.js`: India-time opening-hours logic.
+- `src/lib/useSiteMotion.js`: page-wide GSAP and ScrollTrigger animations.
+- `public/`: images, fonts (with licences), favicons, robots.txt, sitemap.xml, llms.txt and 404.html, copied to `dist/` as-is.
+
+Production: https://ambadymotors.online/ . GitHub main deploys automatically through Vercel, which runs `npm run build` and serves `dist/` (see `vercel.json`).

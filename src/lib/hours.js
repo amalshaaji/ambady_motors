@@ -14,11 +14,3 @@ export function getWorkshopStatus(date = new Date()) {
  else label = 'Closed · Opens tomorrow 10 AM';
  return { isOpen, label };
 }
-export function updateWorkshopStatus() {
- const badge = document.querySelector('#workshop-status');
- if (!badge) return;
- const status = getWorkshopStatus();
- badge.querySelector('span').textContent = status.label;
- badge.dataset.open = String(status.isOpen);
- badge.title = 'Regular hours in Asia/Kolkata. Public holiday hours may differ.';
-}

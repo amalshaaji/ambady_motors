@@ -3,7 +3,7 @@
 .git
 .DS_Store
 tmp
-assets/honda-sport-bike.png
-assets/workshop-motorcycles.png
+public/assets/honda-sport-bike.png
+public/assets/workshop-motorcycles.png
 
 output/
