@@ -52,7 +52,7 @@ export default function Hero() {
       <div className="hero-photo-wrap" aria-hidden="true">
         <picture>
           <source media="(max-width: 699px)" srcSet="/assets/photos/hero-mobile.webp" />
-          <img className="hero-photo photo" src="/assets/photos/hero.webp" alt="" width="1920" height="1621" fetchPriority="high" />
+          <img className="hero-photo photo" src="/assets/photos/hero.webp" alt="" width="1920" height="1280" fetchPriority="high" />
         </picture>
       </div>
       <Geometry />

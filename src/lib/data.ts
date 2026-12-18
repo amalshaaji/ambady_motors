@@ -63,7 +63,7 @@ export const BAYS: Bay[] = [
     img: '/assets/photos/bay-commuter.webp',
     w: 800,
     h: 1000,
-    alt: 'Two people riding a scooter on a city street'
+    alt: 'A blue scooter parked beneath a flowering tree'
   },
   {
     gear: '2ND',
@@ -73,7 +73,7 @@ export const BAYS: Bay[] = [
     img: '/assets/photos/bay-classic.webp',
     w: 800,
     h: 1000,
-    alt: 'A classic red motorcycle parked beside an old building'
+    alt: 'A Royal Enfield classic parked at the side of a road'
   },
   {
     gear: '3RD',
@@ -83,7 +83,7 @@ export const BAYS: Bay[] = [
     img: '/assets/photos/bay-sport.webp',
     w: 800,
     h: 1000,
-    alt: 'A red sports motorcycle parked on tarmac'
+    alt: 'A KTM Duke on a road lined with trees'
   },
   {
     gear: '4TH',
@@ -93,7 +93,7 @@ export const BAYS: Bay[] = [
     img: '/assets/photos/bay-adventure.webp',
     w: 800,
     h: 1000,
-    alt: 'A rider on a dirt road with mountains behind'
+    alt: 'Two dual-sport motorcycles parked side by side at night'
   }
 ];
 

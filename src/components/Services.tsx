@@ -8,7 +8,7 @@ const PICK = ['General service', 'OBD / ECU diagnostics', 'Engine & clutch', 'Br
 // Three full-bleed chapters, two services each.
 const CHAPTERS = [
   { kicker: 'Routine care', title: 'Maintain', line: 'The service that keeps a daily ride feeling new.', items: [0, 5], img: '/assets/photos/svc-maintain.webp', mobile: '/assets/photos/svc-maintain-mobile.webp', w: 1920, h: 1280, pos: '50% 55%' },
-  { kicker: 'Fault finding', title: 'Diagnose', line: 'We read the bike before we reach for a spanner.', items: [1, 4], img: '/assets/photos/svc-diagnose.webp', mobile: '/assets/photos/svc-diagnose-mobile.webp', w: 1920, h: 1280, pos: '50% 45%' },
+  { kicker: 'Fault finding', title: 'Diagnose', line: 'We read the bike before we reach for a spanner.', items: [1, 4], img: '/assets/photos/svc-diagnose.webp', mobile: '/assets/photos/svc-diagnose-mobile.webp', w: 1920, h: 1092, pos: '50% 45%' },
   { kicker: 'Mechanical work', title: 'Restore', line: 'Engines, clutches, brakes and forks put right.', items: [2, 3], img: '/assets/photos/svc-restore.webp', mobile: '/assets/photos/svc-restore-mobile.webp', w: 1920, h: 1280, pos: '50% 50%' }
 ];
 
