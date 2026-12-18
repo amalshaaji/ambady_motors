@@ -163,7 +163,7 @@ export default function App() {
               <em>workshop.</em>
             </h2>
             <figure className="about-photo" data-reveal>
-              <img src="/assets/neon-garage-hero.webp" srcSet="/assets/neon-garage-mobile.webp 640w, /assets/neon-garage-hero.webp 1200w" sizes="(max-width: 900px) 92vw, 40vw" alt="Neon garage sign glowing on a brick wall" width="1200" height="800" loading="lazy" />
+              <img src="/assets/honda-hero.webp" srcSet="/assets/honda-hero-mobile.webp 400w, /assets/honda-hero.webp 500w" sizes="(max-width: 900px) 92vw, 40vw" alt="Front of a red sports motorcycle" width="500" height="750" loading="lazy" />
             </figure>
           </div>
           <div className="about-body">

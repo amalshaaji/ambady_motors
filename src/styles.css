@@ -679,7 +679,8 @@ h1 em {
 }
 .about-photo {
   margin-top: 44px;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 4 / 5;
+  max-width: 520px;
   overflow: hidden;
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 40px), calc(100% - 40px) 100%, 0 100%);
 }
@@ -1450,6 +1451,10 @@ details[open] .faq-plus::after {
   }
   .standards-media {
     aspect-ratio: 4 / 3;
+  }
+  .about-photo {
+    aspect-ratio: 1;
+    max-width: none;
   }
   .service-grid {
     grid-template-columns: repeat(2, 1fr);
