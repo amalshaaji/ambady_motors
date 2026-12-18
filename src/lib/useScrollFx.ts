@@ -1,4 +1,4 @@
-import { gsap, ScrollTrigger, useGSAP, MOTION_OK, THROTTLE } from './motion.ts';
+import { gsap, useGSAP, MOTION_OK, THROTTLE } from './motion.ts';
 
 /**
  * Site-wide scroll choreography driven by data attributes, so every section
@@ -43,42 +43,6 @@ export function useScrollFx() {
         gsap.fromTo(el, { yPercent: amount }, { yPercent: -amount, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } });
       });
 
-      // Section titles lean into the scroll, like a bike leaning into a corner.
-      const titles = gsap.utils.toArray<HTMLElement>('main .section-title');
-      const lean = titles.map(t => gsap.quickTo(t, 'skewY', { duration: 0.5, ease: 'power3.out' }));
-
-      // Kinetic bands: driven by scroll position, boosted by scroll velocity.
-      const bands = gsap.utils.toArray<HTMLElement>('[data-band]').map(band => {
-        const track = band.querySelector<HTMLElement>('.scroll-band-track')!;
-        const dir = band.dataset.band === 'rev' ? 1 : -1;
-        gsap.fromTo(
-          track,
-          { xPercent: dir < 0 ? 0 : -33.333 },
-          { xPercent: dir < 0 ? -33.333 : 0, ease: 'none', scrollTrigger: { trigger: band, start: 'top bottom', end: 'bottom top', scrub: 0.4 } }
-        );
-        return gsap.quickTo(track, 'skewX', { duration: 0.4, ease: 'power3.out' });
-      });
-
-      const velocity = ScrollTrigger.create({
-        start: 0,
-        end: 'max',
-        onUpdate: self => {
-          const v = gsap.utils.clamp(-1, 1, self.getVelocity() / 3000);
-          lean.forEach(fn => fn(v * -2.5));
-          bands.forEach(fn => fn(v * -10));
-        }
-      });
-      const settle = () => {
-        lean.forEach(fn => fn(0));
-        bands.forEach(fn => fn(0));
-      };
-      ScrollTrigger.addEventListener('scrollEnd', settle);
-
-      return () => {
-        velocity.kill();
-        ScrollTrigger.removeEventListener('scrollEnd', settle);
-        gsap.set(titles, { clearProps: 'transform' });
-      };
     });
     return () => mm.revert();
   });

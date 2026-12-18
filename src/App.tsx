@@ -10,7 +10,6 @@ import Diagnostics from './components/Diagnostics.tsx';
 import Metrics from './components/Metrics.tsx';
 import Estimator from './components/Estimator.tsx';
 import { Faq, Footer, Reviews, Workshop } from './components/Info.tsx';
-import ScrollBand from './components/ScrollBand.tsx';
 import { useScrollFx } from './lib/useScrollFx.ts';
 
 /** Lenis smooth scrolling driven by the GSAP ticker so ScrollTrigger stays perfectly in sync. */
@@ -76,17 +75,20 @@ export default function App() {
       <div ref={progress} className="fixed inset-x-0 top-0 z-[60] h-0.5 origin-left scale-x-0 bg-gradient-to-r from-racing to-redline" aria-hidden="true" />
       <Header />
       <main id="main">
-        <Hero onPick={pick} />
+        <Hero />
         <GarageBay />
-        <ScrollBand words={['Service', 'Diagnose', 'Repair', 'Ride']} />
         <Services onPick={pick} />
-        <Diagnostics />
-        <ScrollBand words={['Honda', 'Hero', 'Bajaj', 'TVS', 'Yamaha', 'Suzuki', 'KTM']} reverse />
+        <div className="tone-light">
+          <Diagnostics />
+        </div>
         <Metrics />
-        <Estimator checked={checked} onToggle={toggle} modelRef={modelRef} />
-        <ScrollBand words={['Thiruvambady', 'Alappuzha', 'Kerala']} />
-        <Faq />
-        <Workshop />
+        <div className="tone-light">
+          <Estimator checked={checked} onToggle={toggle} modelRef={modelRef} />
+        </div>
+        <div className="tone-dark">
+          <Faq />
+          <Workshop />
+        </div>
       </main>
       <Reviews />
       <Footer />

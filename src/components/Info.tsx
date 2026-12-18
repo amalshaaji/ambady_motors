@@ -106,74 +106,106 @@ export function Workshop() {
   );
 }
 
+/** Full-bleed closing call to action, with the Google review link. */
 export function Reviews() {
+  const root = useRef<HTMLElement>(null);
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add(MOTION_OK, () => {
+        gsap.fromTo('.cta .photo', { scale: 1.3 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'bottom bottom', scrub: true } });
+        gsap.from('.cta [data-rise]', { y: 30, opacity: 0, duration: 1.1, ease: THROTTLE, stagger: 0.1, scrollTrigger: { trigger: root.current, start: 'top 55%', once: true } });
+      });
+      return () => mm.revert();
+    },
+    { scope: root }
+  );
   return (
-    <section id="reviews" className="reviews mx-auto mb-24 grid max-w-[var(--max)] items-end gap-10 px-[var(--pad)] py-16 md:grid-cols-[1.3fr_1fr]" aria-labelledby="reviews-title">
-      <div>
-        <p className="eyebrow">
-          <span className="tick" aria-hidden="true" /> Your ride. Your experience.
-        </p>
-        <h2 id="reviews-title" className="section-title">
-          How did <span className="text-racing">we do?</span>
+    <section ref={root} id="reviews" className="cta tone-dark" aria-labelledby="reviews-title">
+      <div className="cta-photo" aria-hidden="true">
+        <picture>
+          <source media="(max-width: 699px)" srcSet="/assets/sports-motorcycles-mobile.webp" />
+          <img className="photo" src="/assets/sports-motorcycles.webp" alt="" width="687" height="1031" loading="lazy" />
+        </picture>
+      </div>
+      <p className="corner tl">
+        Every service
+        <br />
+        starts with a chat.
+      </p>
+      <p className="corner tr">
+        Local roots.
+        <br />
+        Honest work.
+      </p>
+      <div className="cta-copy">
+        <h2 id="reviews-title" className="section-title" data-rise>
+          Ready to ride
+          <br />
+          better?
         </h2>
-        <p className="mt-5 max-w-[48ch] text-zinc-400">Visited Ambady Motors? Share an honest review to help other riders choose their local workshop.</p>
+        <div className="mt-8 flex flex-wrap gap-3" data-rise>
+          <a className="btn" href="#book">
+            Get an estimate <span aria-hidden="true">↗</span>
+          </a>
+          <a className="btn btn-ghost" href={REVIEW_URL} target="_blank" rel="noopener noreferrer">
+            Review us on Google <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <p className="mt-4 max-w-[46ch] text-sm text-zinc-400" data-rise>
+          Visited Ambady Motors? An honest Google review helps other riders choose their local workshop. A Google account may be required.
+        </p>
       </div>
-      <div>
-        <a className="btn" href={REVIEW_URL} target="_blank" rel="noopener noreferrer">
-          Review us on Google <span aria-hidden="true">↗</span>
-        </a>
-        <p className="mt-3 text-xs text-zinc-500">Write a review directly on Google. A Google account may be required.</p>
-      </div>
+      <p className="corner br">
+        One visit can
+        <br />
+        change how it rides.
+      </p>
     </section>
   );
 }
 
 export function Footer() {
   return (
-    <footer className="overflow-hidden border-t border-steel px-[var(--pad)] pb-8 pt-16">
-      <div className="mx-auto grid max-w-[var(--max)] gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
-        <div>
-          <img className="mb-5 w-[210px] mix-blend-lighten" src="/assets/ambady-logo.webp" alt="Ambady Motors — Two Wheeler Garage" width="1251" height="214" loading="lazy" />
-          <p className="text-zinc-400">
-            Precision care. Local roots.
-            <br />
-            Keeping Alappuzha moving.
-          </p>
-        </div>
-        <nav aria-label="Footer" className="flex flex-col items-start gap-2 text-zinc-300">
-          <p className="mb-2 font-mono text-xs uppercase tracking-[0.2em] text-racing">Explore</p>
-          {[
-            ['#bikes', 'Bikes we service'],
-            ['#services', 'Our services'],
-            ['#diagnostics', 'Inspection checklist'],
-            ['#book', 'Book a service'],
-            ['#faq', 'FAQs'],
-            ['#reviews', 'Leave a review']
-          ].map(([href, label]) => (
-            <a key={href} href={href} className="transition-colors hover:text-racing">
-              {label}
-            </a>
-          ))}
-        </nav>
-        <div className="flex flex-col items-start gap-2 text-zinc-300">
-          <p className="mb-2 font-mono text-xs uppercase tracking-[0.2em] text-racing">Come say hello</p>
-          <p>
-            Thiruvambady
-            <br />
-            Alappuzha, Kerala 688001
-          </p>
-          <a href={`tel:+${PHONE}`} className="transition-colors hover:text-racing">
-            Call {PHONE_DISPLAY} ↗
-          </a>
-          <a href={`https://wa.me/${PHONE}`} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-racing">
-            WhatsApp the workshop ↗
-          </a>
-        </div>
+    <footer className="site-footer tone-dark">
+      <div className="mx-auto flex max-w-[var(--max)] flex-wrap justify-between gap-6 px-[var(--pad)] pt-16">
+        <p className="mono-cap">
+          Precision care.
+          <br />
+          Local roots.
+        </p>
+        <p className="mono-cap text-right">
+          Keeping Alappuzha
+          <br />
+          moving since day one.
+        </p>
       </div>
-      <p className="footer-word font-display" aria-hidden="true">
-        Ambady Motors
+      <p className="footer-word" aria-hidden="true">
+        Ambady
       </p>
-      <div className="mx-auto flex max-w-[var(--max)] flex-wrap justify-between gap-4 border-t border-steel pt-6 font-mono text-[11px] uppercase tracking-[0.15em] text-zinc-500">
+      <nav aria-label="Footer" className="footer-nav">
+        {[
+          ['#bikes', 'Bikes we service'],
+          ['#services', 'Services'],
+          ['#diagnostics', 'Inspection'],
+          ['#book', 'Book a service'],
+          ['#faq', 'FAQs'],
+          ['#workshop', 'Find us'],
+          ['#reviews', 'Leave a review']
+        ].map(([href, label]) => (
+          <a key={href} href={href}>
+            {label}
+          </a>
+        ))}
+      </nav>
+      <div className="footer-contact">
+        <span>Thiruvambady, Alappuzha, Kerala 688001</span>
+        <a href={`tel:+${PHONE}`}>Call {PHONE_DISPLAY} ↗</a>
+        <a href={`https://wa.me/${PHONE}`} target="_blank" rel="noopener noreferrer">
+          WhatsApp the workshop ↗
+        </a>
+      </div>
+      <div className="mx-auto flex max-w-[var(--max)] flex-wrap justify-between gap-4 px-[var(--pad)] pb-8 pt-10 font-mono text-[11px] uppercase tracking-[0.12em] text-zinc-500">
         <span>
           © <span data-year>{new Date().getFullYear()}</span> Ambady Motors. All rights reserved.
         </span>

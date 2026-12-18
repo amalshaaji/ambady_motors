@@ -1,53 +1,79 @@
 import { useRef, useState } from 'react';
-import { gsap, ScrollTrigger, useGSAP, MOTION_OK, THROTTLE } from '../lib/motion.ts';
-import { SERVICES, type Service } from '../lib/data.ts';
-import SpotlightCard from './bits/SpotlightCard.tsx';
+import { gsap, useGSAP, MOTION_OK, THROTTLE } from '../lib/motion.ts';
+import { SERVICES } from '../lib/data.ts';
 import DecryptedText from './bits/DecryptedText.tsx';
-import SplitReveal from './bits/SplitReveal.tsx';
 
-// Bento placement on a 4-column grid (desktop).
-const SPANS = ['lg:col-span-2 lg:row-span-2', 'lg:col-span-2', '', '', 'lg:col-span-2', 'lg:col-span-2'];
 const PICK = ['General service', 'OBD / ECU diagnostics', 'Engine & clutch', 'Brakes & suspension', 'Electrical', 'Tyres & wheels'];
 
-function ServiceCard({ service, index, onPick }: { service: Service; index: number; onPick: (v: string) => void }) {
+// Three full-bleed chapters, two services each.
+const CHAPTERS = [
+  { kicker: 'Routine care', title: 'Maintain', line: 'The service that keeps a daily ride feeling new.', items: [0, 5], img: '/assets/garage-sign-hero.webp', mobile: '/assets/garage-sign-mobile.webp', w: 687, h: 1031, pos: '50% 30%' },
+  { kicker: 'Fault finding', title: 'Diagnose', line: 'We read the bike before we reach for a spanner.', items: [1, 4], img: '/assets/honda-hero.webp', mobile: '/assets/honda-hero-mobile.webp', w: 500, h: 750, pos: '50% 40%' },
+  { kicker: 'Mechanical work', title: 'Restore', line: 'Engines, clutches, brakes and forks put right.', items: [2, 3], img: '/assets/honda-sport-bike.webp', mobile: '/assets/honda-sport-bike.webp', w: 1151, h: 785, pos: '50% 50%' }
+];
+
+function ServiceLink({ index, onPick }: { index: number; onPick: (v: string) => void }) {
   const [hot, setHot] = useState(false);
-  const big = index === 0;
+  const s = SERVICES[index];
   return (
-    <SpotlightCard className={`bento ${SPANS[index]}`} data-bento onPointerEnter={() => setHot(true)} onPointerLeave={() => setHot(false)}>
-      <a href="#book" className="flex h-full flex-col p-7" onClick={() => onPick(PICK[index])} onFocus={() => setHot(true)} onBlur={() => setHot(false)}>
-        <div className="flex items-start justify-between gap-4">
-          <DecryptedText text={service.code} active={hot} className="font-mono text-xs tracking-[0.16em] text-racing" />
-          <svg className={`shrink-0 text-zinc-500 transition-colors duration-300 ${hot ? 'text-racing' : ''} ${big ? 'size-14' : 'size-9'}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
-            <path d={service.icon} />
-          </svg>
-        </div>
-        <h3 className={`mt-auto pt-10 font-display uppercase leading-[0.92] text-titanium ${big ? 'text-[clamp(40px,4vw,64px)]' : 'text-3xl'}`}>{service.title}</h3>
-        <p className={`mt-3 text-zinc-400 ${big ? 'max-w-[40ch] text-base' : 'text-sm'}`}>{service.body}</p>
-        <div className="mt-6 flex items-center justify-between gap-3 border-t border-steel pt-4">
-          <span className="text-xs text-zinc-500">{service.tag}</span>
-          <span className="bento-arrow" aria-hidden="true">
-            ↗
-          </span>
-        </div>
-      </a>
-    </SpotlightCard>
+    <a href="#book" className="chapter-item" onClick={() => onPick(PICK[index])} onPointerEnter={() => setHot(true)} onPointerLeave={() => setHot(false)} onFocus={() => setHot(true)} onBlur={() => setHot(false)}>
+      <DecryptedText text={s.code} active={hot} className="mono-cap text-racing" />
+      <strong>{s.title}</strong>
+      <span>{s.body}</span>
+      <em>
+        Add to estimate <b aria-hidden="true">↗</b>
+      </em>
+    </a>
   );
 }
 
+function Chapter({ c, index, onPick }: { c: (typeof CHAPTERS)[number]; index: number; onPick: (v: string) => void }) {
+  return (
+    <article className="chapter tone-dark" aria-labelledby={`chapter-${index}`}>
+      <div className="chapter-photo" aria-hidden="true">
+        <picture>
+          <source media="(max-width: 699px)" srcSet={c.mobile} />
+          <img className={`photo${index === 2 ? ' is-colour' : ''}`} src={c.img} alt="" width={c.w} height={c.h} loading="lazy" style={{ objectPosition: c.pos }} />
+        </picture>
+      </div>
+      <div className="chapter-card">
+        <div className="chapter-head">
+          <p className="mono-cap">0{index + 1}</p>
+          <p className="chapter-line">{c.line}</p>
+          <p className="mono-cap chapter-kicker">{c.kicker}</p>
+          <h3 id={`chapter-${index}`} className="chapter-title">
+            {c.title}
+          </h3>
+        </div>
+        <div className="chapter-items">
+          {c.items.map(i => (
+            <ServiceLink key={i} index={i} onPick={onPick} />
+          ))}
+        </div>
+      </div>
+    </article>
+  );
+}
+
+/** Stacked full-bleed chapters: each one slides over the last while its photo pushes in. */
 export default function Services({ onPick }: { onPick: (v: string) => void }) {
   const root = useRef<HTMLElement>(null);
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
       mm.add(MOTION_OK, () => {
-        const cards = gsap.utils.toArray<HTMLElement>('[data-bento]', root.current);
-        gsap.set(cards, { opacity: 0, y: 30, scale: 0.94 });
-        const triggers = ScrollTrigger.batch(cards, {
-          start: 'top 88%',
-          once: true,
-          onEnter: batch => gsap.to(batch, { opacity: 1, y: 0, scale: 1, duration: 1, ease: THROTTLE, stagger: 0.08, overwrite: true })
+        const chapters = gsap.utils.toArray<HTMLElement>('.chapter', root.current);
+        chapters.forEach((ch, i) => {
+          const photo = ch.querySelector('.photo');
+          const card = ch.querySelector('.chapter-card');
+          gsap.fromTo(photo, { scale: 1.25 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: ch, start: 'top bottom', end: 'top top', scrub: true } });
+          gsap.from(card, { yPercent: 40, opacity: 0, duration: 1.2, ease: THROTTLE, scrollTrigger: { trigger: ch, start: 'top 55%', once: true } });
+          gsap.from(ch.querySelectorAll('.chapter-item'), { y: 30, opacity: 0, duration: 1, ease: THROTTLE, stagger: 0.1, delay: 0.25, scrollTrigger: { trigger: ch, start: 'top 55%', once: true } });
+          // The chapter underneath dims and sinks as the next one covers it.
+          if (i < chapters.length - 1) {
+            gsap.to(ch.querySelector('.chapter-photo'), { opacity: 0.35, scale: 0.94, ease: 'none', scrollTrigger: { trigger: chapters[i + 1], start: 'top bottom', end: 'top top', scrub: true } });
+          }
         });
-        return () => triggers.forEach(t => t.kill());
       });
       return () => mm.revert();
     },
@@ -55,25 +81,14 @@ export default function Services({ onPick }: { onPick: (v: string) => void }) {
   );
 
   return (
-    <section ref={root} id="services" className="section" aria-labelledby="services-title">
-      <div className="mb-14 flex flex-wrap items-end justify-between gap-8">
-        <div>
-          <p className="eyebrow">
-            <span className="tick" aria-hidden="true" /> 02 / Service bay
-          </p>
-          <h2 id="services-title" className="section-title">
-            <SplitReveal text="Built around" by="words" className="block" />
-            <SplitReveal text="your ride." by="words" className="block text-racing" delay={0.1} />
-          </h2>
-        </div>
-        <p className="max-w-[40ch] text-zinc-400" data-parallax="30">The right tools, the right attention, and a clear estimate before any work begins.</p>
-      </div>
-      <div className="grid auto-rows-[minmax(240px,auto)] gap-4 md:grid-cols-2 lg:grid-cols-4">
-        {SERVICES.map((s, i) => (
-          <ServiceCard key={s.code} service={s} index={i} onPick={onPick} />
-        ))}
-      </div>
-      <p className="mt-6 text-xs text-zinc-500">Turnaround depends on inspection, workload and parts availability.</p>
+    <section ref={root} id="services" aria-labelledby="services-title">
+      <h2 id="services-title" className="sr-only">
+        Our services
+      </h2>
+      {CHAPTERS.map((c, i) => (
+        <Chapter key={c.title} c={c} index={i} onPick={onPick} />
+      ))}
+      <p className="services-note tone-dark">Turnaround depends on inspection, workload and parts availability.</p>
     </section>
   );
 }

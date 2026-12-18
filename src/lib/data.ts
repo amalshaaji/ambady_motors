@@ -52,32 +52,48 @@ export const SERVICES: Service[] = [
   }
 ];
 
-export type Bay = { gear: string; title: string; models: string[]; body: string };
+export type Bay = { gear: string; title: string; models: string[]; body: string; img: string; w: number; h: number; alt: string };
 
 export const BAYS: Bay[] = [
   {
     gear: '1ST',
     title: 'Daily Commuters & Scooters',
     models: ['Honda', 'Hero', 'TVS', 'Yamaha', 'Suzuki'],
-    body: 'The bikes that do the school run and the office commute. Fast turnaround, routine care and honest estimates.'
+    body: 'The bikes that do the school run and the office commute. Fast turnaround, routine care and honest estimates.',
+    img: '/assets/workshop-motorcycles.webp',
+    w: 500,
+    h: 890,
+    alt: 'Motorcycles parked in a row outside a workshop'
   },
   {
     gear: '2ND',
     title: 'Cruisers & Modern Classics',
     models: ['Royal Enfield', 'Jawa', 'Yezdi', 'Honda CB350'],
-    body: 'Long-stroke engines and long rides. Tappet settings, chain care and the small details that keep a classic sounding right.'
+    body: 'Long-stroke engines and long rides. Tappet settings, chain care and the small details that keep a classic sounding right.',
+    img: '/assets/motorcycle-riders.webp',
+    w: 1125,
+    h: 750,
+    alt: 'Riders on classic-style motorcycles on a wet road'
   },
   {
     gear: '3RD',
     title: 'Performance & Sports Bikes',
     models: ['KTM Duke / RC', 'Pulsar NS / RS', 'Yamaha R15 / MT'],
-    body: 'High-revving engines that reward precise work. Diagnostics, brakes and chain set-up handled with care.'
+    body: 'High-revving engines that reward precise work. Diagnostics, brakes and chain set-up handled with care.',
+    img: '/assets/honda-sport-bike.webp',
+    w: 1151,
+    h: 785,
+    alt: 'A red sports motorcycle on tarmac'
   },
   {
     gear: '4TH',
     title: 'Adventure & Off-Roaders',
     models: ['Hero XPulse', 'Himalayan', 'KTM Adventure'],
-    body: 'Bikes that come back muddy. Suspension, spoke wheels, air filters and sealing checked after every trail.'
+    body: 'Bikes that come back muddy. Suspension, spoke wheels, air filters and sealing checked after every trail.',
+    img: '/assets/sports-motorcycles.webp',
+    w: 687,
+    h: 1031,
+    alt: 'Two motorcycles parked under an open sky'
   }
 ];
 
