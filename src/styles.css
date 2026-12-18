@@ -472,9 +472,6 @@ textarea.field {
   object-fit: cover;
   filter: grayscale(1) contrast(1.08) brightness(0.96);
 }
-.photo.is-colour {
-  filter: grayscale(0.15) contrast(1.05);
-}
 .geometry {
   position: absolute;
   inset: 0;

@@ -1,11 +1,11 @@
 # Photo credits
 
 All photos in this folder are from Unsplash and used under the Unsplash License (https://unsplash.com/license).
-They were resized, cropped and mostly converted to black and white for the site.
+They were resized, cropped and converted to black and white for the site.
 
-- hero: https://unsplash.com/photos/black-and-silver-cruiser-motorcycle-C2SzUyg3PPQ
+- hero: https://unsplash.com/photos/a-motor-scooter-parked-in-front-of-a-building-aTPAYuN8c8M
 - bay-commuter: https://unsplash.com/photos/blue-scooter-parked-beneath-flowering-tree-nkEUnrXoNCM
-- bay-classic: https://unsplash.com/photos/a-motorcycle-parked-on-the-side-of-a-road-uW6HARpeN_c
+- bay-classic: https://unsplash.com/photos/a-motorcycle-parked-next-to-a-bush-AKY4toqIpKI
 - bay-sport: https://unsplash.com/photos/black-and-orange-motorcycle-on-road-during-daytime-0EsSjaKfZ28
 - bay-adventure: https://unsplash.com/photos/two-motorcycles-parked-side-by-side-at-night-XVdVNKF0VLY
 - svc-maintain: https://unsplash.com/photos/white-and-black-motorcycle-in-garage-jzf2-5DHL80

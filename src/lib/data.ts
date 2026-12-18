@@ -68,12 +68,12 @@ export const BAYS: Bay[] = [
   {
     gear: '2ND',
     title: 'Cruisers & Modern Classics',
-    models: ['Royal Enfield', 'Jawa', 'Yezdi', 'Honda CB350'],
+    models: ['Bajaj Chetak', 'Jawa', 'Yezdi', 'Honda CB350'],
     body: 'Long-stroke engines and long rides. Tappet settings, chain care and the small details that keep a classic sounding right.',
     img: '/assets/photos/bay-classic.webp',
     w: 800,
     h: 1000,
-    alt: 'A Royal Enfield classic parked at the side of a road'
+    alt: 'A classic Bajaj Chetak scooter parked next to a bush'
   },
   {
     gear: '3RD',
@@ -88,7 +88,7 @@ export const BAYS: Bay[] = [
   {
     gear: '4TH',
     title: 'Adventure & Off-Roaders',
-    models: ['Hero XPulse', 'Himalayan', 'KTM Adventure'],
+    models: ['Hero XPulse', 'KTM Adventure'],
     body: 'Bikes that come back muddy. Suspension, spoke wheels, air filters and sealing checked after every trail.',
     img: '/assets/photos/bay-adventure.webp',
     w: 800,

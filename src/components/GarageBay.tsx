@@ -72,7 +72,7 @@ export default function GarageBay() {
         {BAYS.map((bay, i) => (
           <article key={bay.gear} className="col-card" aria-labelledby={`bay-${i}`}>
             <div className="col-photo">
-              <img className={`photo${i === 2 ? ' is-colour' : ''}`} src={bay.img} alt={bay.alt} width={bay.w} height={bay.h} loading="lazy" />
+              <img className="photo" src={bay.img} alt={bay.alt} width={bay.w} height={bay.h} loading="lazy" />
             </div>
             <div className="col-meta">
               <p className="mono-cap flex justify-between">
