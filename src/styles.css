@@ -626,7 +626,7 @@ h1 em {
   margin: 0 auto;
   padding: clamp(50px, 7vw, 100px) var(--pad);
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
 }
 .stat {
   padding: 8px 28px 8px 0;
@@ -1454,14 +1454,6 @@ details[open] .faq-plus::after {
   .service-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-  .stats {
-    grid-template-columns: repeat(2, 1fr);
-    row-gap: 40px;
-  }
-  .stat:nth-child(3) {
-    border-left: 0;
-    padding-left: 0;
-  }
 }
 @media (max-width: 700px) {
   body {
@@ -1527,7 +1519,10 @@ details[open] .faq-plus::after {
     min-height: 0;
   }
   .stat-value {
-    font-size: 64px;
+    font-size: 52px;
+  }
+  .stat-label {
+    font-size: 13px;
   }
   .stat,
   .stat + .stat {

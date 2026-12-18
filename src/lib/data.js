@@ -68,7 +68,6 @@ export const QUICK_SERVICES = [
 
 export const STATS = [
   { value: 25, suffix: '+', label: 'Years of two-wheeler experience' },
-  { value: 250, prefix: '₹', label: 'OBD scanning from, incl. labour & tax' },
   { value: 8, label: 'Brands we service under one roof' },
   { value: 6, label: 'Days a week, 10 AM to 7:30 PM' }
 ];
