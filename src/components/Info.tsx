@@ -124,8 +124,8 @@ export function Reviews() {
     <section ref={root} id="reviews" className="cta tone-dark" aria-labelledby="reviews-title">
       <div className="cta-photo" aria-hidden="true">
         <picture>
-          <source media="(max-width: 699px)" srcSet="/assets/sports-motorcycles-mobile.webp" />
-          <img className="photo" src="/assets/sports-motorcycles.webp" alt="" width="687" height="1031" loading="lazy" />
+          <source media="(max-width: 699px)" srcSet="/assets/photos/cta-mobile.webp" />
+          <img className="photo" src="/assets/photos/cta.webp" alt="" width="1920" height="1280" loading="lazy" />
         </picture>
       </div>
       <p className="corner tl">

@@ -60,40 +60,40 @@ export const BAYS: Bay[] = [
     title: 'Daily Commuters & Scooters',
     models: ['Honda', 'Hero', 'TVS', 'Yamaha', 'Suzuki'],
     body: 'The bikes that do the school run and the office commute. Fast turnaround, routine care and honest estimates.',
-    img: '/assets/workshop-motorcycles.webp',
-    w: 500,
-    h: 890,
-    alt: 'Motorcycles parked in a row outside a workshop'
+    img: '/assets/photos/bay-commuter.webp',
+    w: 800,
+    h: 1000,
+    alt: 'Two people riding a scooter on a city street'
   },
   {
     gear: '2ND',
     title: 'Cruisers & Modern Classics',
     models: ['Royal Enfield', 'Jawa', 'Yezdi', 'Honda CB350'],
     body: 'Long-stroke engines and long rides. Tappet settings, chain care and the small details that keep a classic sounding right.',
-    img: '/assets/motorcycle-riders.webp',
-    w: 1125,
-    h: 750,
-    alt: 'Riders on classic-style motorcycles on a wet road'
+    img: '/assets/photos/bay-classic.webp',
+    w: 800,
+    h: 1000,
+    alt: 'A classic red motorcycle parked beside an old building'
   },
   {
     gear: '3RD',
     title: 'Performance & Sports Bikes',
     models: ['KTM Duke / RC', 'Pulsar NS / RS', 'Yamaha R15 / MT'],
     body: 'High-revving engines that reward precise work. Diagnostics, brakes and chain set-up handled with care.',
-    img: '/assets/honda-sport-bike.webp',
-    w: 1151,
-    h: 785,
-    alt: 'A red sports motorcycle on tarmac'
+    img: '/assets/photos/bay-sport.webp',
+    w: 800,
+    h: 1000,
+    alt: 'A red sports motorcycle parked on tarmac'
   },
   {
     gear: '4TH',
     title: 'Adventure & Off-Roaders',
     models: ['Hero XPulse', 'Himalayan', 'KTM Adventure'],
     body: 'Bikes that come back muddy. Suspension, spoke wheels, air filters and sealing checked after every trail.',
-    img: '/assets/sports-motorcycles.webp',
-    w: 687,
-    h: 1031,
-    alt: 'Two motorcycles parked under an open sky'
+    img: '/assets/photos/bay-adventure.webp',
+    w: 800,
+    h: 1000,
+    alt: 'A rider on a dirt road with mountains behind'
   }
 ];
 

@@ -7,9 +7,9 @@ const PICK = ['General service', 'OBD / ECU diagnostics', 'Engine & clutch', 'Br
 
 // Three full-bleed chapters, two services each.
 const CHAPTERS = [
-  { kicker: 'Routine care', title: 'Maintain', line: 'The service that keeps a daily ride feeling new.', items: [0, 5], img: '/assets/garage-sign-hero.webp', mobile: '/assets/garage-sign-mobile.webp', w: 687, h: 1031, pos: '50% 30%' },
-  { kicker: 'Fault finding', title: 'Diagnose', line: 'We read the bike before we reach for a spanner.', items: [1, 4], img: '/assets/honda-hero.webp', mobile: '/assets/honda-hero-mobile.webp', w: 500, h: 750, pos: '50% 40%' },
-  { kicker: 'Mechanical work', title: 'Restore', line: 'Engines, clutches, brakes and forks put right.', items: [2, 3], img: '/assets/honda-sport-bike.webp', mobile: '/assets/honda-sport-bike.webp', w: 1151, h: 785, pos: '50% 50%' }
+  { kicker: 'Routine care', title: 'Maintain', line: 'The service that keeps a daily ride feeling new.', items: [0, 5], img: '/assets/photos/svc-maintain.webp', mobile: '/assets/photos/svc-maintain-mobile.webp', w: 1920, h: 1280, pos: '50% 55%' },
+  { kicker: 'Fault finding', title: 'Diagnose', line: 'We read the bike before we reach for a spanner.', items: [1, 4], img: '/assets/photos/svc-diagnose.webp', mobile: '/assets/photos/svc-diagnose-mobile.webp', w: 1920, h: 1280, pos: '50% 45%' },
+  { kicker: 'Mechanical work', title: 'Restore', line: 'Engines, clutches, brakes and forks put right.', items: [2, 3], img: '/assets/photos/svc-restore.webp', mobile: '/assets/photos/svc-restore-mobile.webp', w: 1920, h: 1280, pos: '50% 50%' }
 ];
 
 function ServiceLink({ index, onPick }: { index: number; onPick: (v: string) => void }) {
@@ -33,7 +33,7 @@ function Chapter({ c, index, onPick }: { c: (typeof CHAPTERS)[number]; index: nu
       <div className="chapter-photo" aria-hidden="true">
         <picture>
           <source media="(max-width: 699px)" srcSet={c.mobile} />
-          <img className={`photo${index === 2 ? ' is-colour' : ''}`} src={c.img} alt="" width={c.w} height={c.h} loading="lazy" style={{ objectPosition: c.pos }} />
+          <img className="photo" src={c.img} alt="" width={c.w} height={c.h} loading="lazy" style={{ objectPosition: c.pos }} />
         </picture>
       </div>
       <div className="chapter-card">

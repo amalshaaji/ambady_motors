@@ -51,8 +51,8 @@ export default function Hero() {
     <section ref={root} className="hero tone-dark" aria-labelledby="hero-title">
       <div className="hero-photo-wrap" aria-hidden="true">
         <picture>
-          <source media="(max-width: 699px)" srcSet="/assets/motorcycle-riders-mobile.webp" />
-          <img className="hero-photo photo" src="/assets/motorcycle-riders.webp" alt="" width="1125" height="750" fetchPriority="high" />
+          <source media="(max-width: 699px)" srcSet="/assets/photos/hero-mobile.webp" />
+          <img className="hero-photo photo" src="/assets/photos/hero.webp" alt="" width="1920" height="1621" fetchPriority="high" />
         </picture>
       </div>
       <Geometry />
