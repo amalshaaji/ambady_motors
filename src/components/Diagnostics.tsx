@@ -6,7 +6,7 @@ import SplitReveal from './bits/SplitReveal.tsx';
 
 /**
  * Interactive inspection schematic. Lines are traced with strokeDashoffset as you scroll;
- * each hotspot pulses an amber radar ring and slides open its diagnostic checklist.
+ * each hotspot pulses an racing radar ring and slides open its diagnostic checklist.
  */
 export default function Diagnostics() {
   const root = useRef<HTMLElement>(null);
@@ -67,7 +67,7 @@ export default function Diagnostics() {
         </p>
         <h2 id="diag-title" className="section-title">
           <SplitReveal text="What we check," by="words" className="block" />
-          <SplitReveal text="point by point." by="words" className="block text-amber" delay={0.1} />
+          <SplitReveal text="point by point." by="words" className="block text-racing" delay={0.1} />
         </h2>
         <p className="mt-6 max-w-[52ch] text-zinc-400">Tap a point on the schematic to see what the workshop inspects there. Anything that needs work is explained, with an estimate, before we start.</p>
       </div>
@@ -101,14 +101,14 @@ export default function Diagnostics() {
         </div>
 
         <div id="diag-panel" className="diag-panel border border-steel bg-carbon p-7" aria-live="polite">
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-amber">Node · {spot.label}</p>
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-racing">Node · {spot.label}</p>
           <h3 className="mt-3 font-display text-4xl uppercase text-titanium">{spot.label} checklist</h3>
           <ul className="mt-6 grid gap-2">
             {spot.items.map((item, i) => (
               <li key={item} className="diag-item flex items-center gap-4 border-t border-steel pt-3 text-zinc-300">
                 <span className="font-mono text-xs text-zinc-500">{String(i + 1).padStart(2, '0')}</span>
                 {item}
-                <span className="ml-auto size-2 rounded-full bg-amber shadow-[0_0_12px_#F59E0B]" aria-hidden="true" />
+                <span className="ml-auto size-2 rounded-full bg-racing shadow-[0_0_12px_#FF1F1F]" aria-hidden="true" />
               </li>
             ))}
           </ul>

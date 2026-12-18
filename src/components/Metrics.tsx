@@ -28,11 +28,11 @@ export default function Metrics() {
     <section ref={root} className="mx-auto grid max-w-[var(--max)] gap-10 px-[var(--pad)] py-20 md:grid-cols-3 md:py-28" aria-label="Performance metrics">
       {METRICS.map(m => (
         <div key={m.label} data-metric>
-          <div className="metric-rule mb-6 h-px bg-gradient-to-r from-amber to-steel" aria-hidden="true" />
+          <div className="metric-rule mb-6 h-px bg-gradient-to-r from-racing to-steel" aria-hidden="true" />
           <p className="flex items-baseline gap-2 font-display text-[clamp(72px,9vw,140px)] leading-[0.85] text-titanium">
             <CountUp to={m.value} />
-            {m.suffix && <span className="text-amber">{m.suffix}</span>}
-            {m.unit && <span className="font-mono text-xl tracking-[0.2em] text-amber">{m.unit}</span>}
+            {m.suffix && <span className="text-racing">{m.suffix}</span>}
+            {m.unit && <span className="font-mono text-xl tracking-[0.2em] text-racing">{m.unit}</span>}
           </p>
           <p className="mt-4 font-mono text-xs uppercase tracking-[0.2em] text-zinc-400">{m.label}</p>
         </div>

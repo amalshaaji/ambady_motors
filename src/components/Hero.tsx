@@ -61,7 +61,7 @@ export default function Hero({ onPick }: Props) {
     <section ref={root} className="hero relative isolate flex min-h-svh flex-col justify-end overflow-hidden px-[var(--pad)] pb-10 pt-28" aria-labelledby="hero-title">
       <div className="hero-grid pointer-events-none absolute -inset-10 -z-20" aria-hidden="true" />
       <div className="hero-blueprint-wrap pointer-events-none absolute inset-x-0 top-[12%] -z-10 flex justify-end [perspective:1200px] md:top-[10%]" aria-hidden="true">
-        <BikeSchematic className="hero-blueprint w-[115%] max-w-[1100px] translate-x-[18%] stroke-amber/30 [stroke-width:1.2] md:w-[78%] md:translate-x-[6%]" />
+        <BikeSchematic className="hero-blueprint w-[115%] max-w-[1100px] translate-x-[18%] stroke-racing/30 [stroke-width:1.2] md:w-[78%] md:translate-x-[6%]" />
       </div>
       <div className="hero-glow pointer-events-none absolute -z-10" aria-hidden="true" />
 
@@ -71,10 +71,10 @@ export default function Hero({ onPick }: Props) {
         </p>
         <h1 id="hero-title" className="hero-title font-display uppercase text-titanium">
           <SplitReveal text="Precision care" trigger="intro" className="block" />
-          <SplitReveal text="for every ride" trigger="intro" className="block text-amber" delay={0.12} />
+          <SplitReveal text="for every ride" trigger="intro" className="block text-racing" delay={0.12} />
           <SplitReveal text="in Alappuzha." trigger="intro" className="block" delay={0.24} />
         </h1>
-        <div className="hero-redline my-8 h-px w-full max-w-[640px] bg-gradient-to-r from-redline via-amber to-transparent" aria-hidden="true" />
+        <div className="hero-redline my-8 h-px w-full max-w-[640px] bg-gradient-to-r from-redline via-racing to-transparent" aria-hidden="true" />
         <div className="grid items-end gap-10 lg:grid-cols-[1fr_1.1fr]">
           <div>
             <p className="max-w-[46ch] text-lg text-zinc-300" data-hero-fade>
@@ -94,9 +94,9 @@ export default function Hero({ onPick }: Props) {
           <nav className="grid border-t border-steel sm:grid-cols-3" aria-label="Quick service booking">
             {QUICK.map(([label, title, value]) => (
               <a key={value} href="#book" className="hero-rail group" onClick={() => onPick(value)} data-hero-fade>
-                <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-amber">{label}</span>
+                <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-racing">{label}</span>
                 <strong className="font-display text-2xl uppercase leading-none text-titanium">{title}</strong>
-                <span className="absolute right-4 top-5 text-zinc-500 transition group-hover:text-amber" aria-hidden="true">
+                <span className="absolute right-4 top-5 text-zinc-500 transition group-hover:text-racing" aria-hidden="true">
                   ↗
                 </span>
               </a>

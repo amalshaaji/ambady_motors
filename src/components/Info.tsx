@@ -29,7 +29,7 @@ export function Faq() {
         </p>
         <h2 id="faq-title" className="section-title">
           <SplitReveal text="A few questions." by="words" className="block" />
-          <SplitReveal text="Clear answers." by="words" className="block text-amber" delay={0.1} />
+          <SplitReveal text="Clear answers." by="words" className="block text-racing" delay={0.1} />
         </h2>
         <p className="mt-6 text-zinc-400">Everything you need to plan your next service.</p>
       </div>
@@ -37,8 +37,8 @@ export function Faq() {
         {FAQS.map(([q, a], i) => (
           <details key={q} className="faq group border-t border-steel last:border-b" data-rise>
             <summary className="grid cursor-pointer list-none grid-cols-[36px_1fr_20px] items-center gap-4 py-6">
-              <span className="font-mono text-xs text-amber">{String(i + 1).padStart(2, '0')}</span>
-              <span className="text-lg text-zinc-100 transition-colors group-hover:text-amber">{q}</span>
+              <span className="font-mono text-xs text-racing">{String(i + 1).padStart(2, '0')}</span>
+              <span className="text-lg text-zinc-100 transition-colors group-hover:text-racing">{q}</span>
               <span className="faq-plus" aria-hidden="true" />
             </summary>
             <p className="max-w-[68ch] pb-6 pl-[52px] text-zinc-400">{a}</p>
@@ -60,7 +60,7 @@ export function Workshop() {
         </p>
         <h2 id="workshop-title" className="section-title">
           <SplitReveal text="Find us." by="words" className="block" />
-          <SplitReveal text="Get road-ready." by="words" className="block text-amber" delay={0.1} />
+          <SplitReveal text="Get road-ready." by="words" className="block text-racing" delay={0.1} />
         </h2>
         <address className="mt-8 not-italic text-lg text-zinc-300" data-rise>
           <strong className="block font-display text-3xl uppercase text-titanium">Ambady Motors</strong>
@@ -69,7 +69,7 @@ export function Workshop() {
           Alappuzha, Kerala 688001, India
         </address>
         <table className="mt-8 w-full max-w-md" data-rise>
-          <caption className="pb-3 text-left font-mono text-xs uppercase tracking-[0.2em] text-amber">Workshop operating hours</caption>
+          <caption className="pb-3 text-left font-mono text-xs uppercase tracking-[0.2em] text-racing">Workshop operating hours</caption>
           <tbody>
             <tr className="border-t border-steel">
               <th scope="row" className="py-4 text-left font-medium text-zinc-200">
@@ -97,7 +97,7 @@ export function Workshop() {
       </div>
       <div className="border border-steel bg-gunmetal p-3" data-rise>
         <div className="flex justify-between px-1 pb-3 font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-500">
-          <span className="text-amber">Workshop location</span>
+          <span className="text-racing">Workshop location</span>
           <span>Alappuzha / Kerala</span>
         </div>
         <iframe className="map-embed h-[clamp(320px,36vw,480px)] w-full border-0" title="Ambady Motors location in Thiruvambady, Alappuzha" src={MAP_EMBED} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
@@ -114,7 +114,7 @@ export function Reviews() {
           <span className="tick" aria-hidden="true" /> Your ride. Your experience.
         </p>
         <h2 id="reviews-title" className="section-title">
-          How did <span className="text-amber">we do?</span>
+          How did <span className="text-racing">we do?</span>
         </h2>
         <p className="mt-5 max-w-[48ch] text-zinc-400">Visited Ambady Motors? Share an honest review to help other riders choose their local workshop.</p>
       </div>
@@ -141,7 +141,7 @@ export function Footer() {
           </p>
         </div>
         <nav aria-label="Footer" className="flex flex-col items-start gap-2 text-zinc-300">
-          <p className="mb-2 font-mono text-xs uppercase tracking-[0.2em] text-amber">Explore</p>
+          <p className="mb-2 font-mono text-xs uppercase tracking-[0.2em] text-racing">Explore</p>
           {[
             ['#bikes', 'Bikes we service'],
             ['#services', 'Our services'],
@@ -150,22 +150,22 @@ export function Footer() {
             ['#faq', 'FAQs'],
             ['#reviews', 'Leave a review']
           ].map(([href, label]) => (
-            <a key={href} href={href} className="transition-colors hover:text-amber">
+            <a key={href} href={href} className="transition-colors hover:text-racing">
               {label}
             </a>
           ))}
         </nav>
         <div className="flex flex-col items-start gap-2 text-zinc-300">
-          <p className="mb-2 font-mono text-xs uppercase tracking-[0.2em] text-amber">Come say hello</p>
+          <p className="mb-2 font-mono text-xs uppercase tracking-[0.2em] text-racing">Come say hello</p>
           <p>
             Thiruvambady
             <br />
             Alappuzha, Kerala 688001
           </p>
-          <a href={`tel:+${PHONE}`} className="transition-colors hover:text-amber">
+          <a href={`tel:+${PHONE}`} className="transition-colors hover:text-racing">
             Call {PHONE_DISPLAY} ↗
           </a>
-          <a href={`https://wa.me/${PHONE}`} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-amber">
+          <a href={`https://wa.me/${PHONE}`} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-racing">
             WhatsApp the workshop ↗
           </a>
         </div>

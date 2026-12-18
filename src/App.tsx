@@ -70,7 +70,7 @@ export default function App() {
         Skip to content
       </a>
       <Preloader />
-      <div ref={progress} className="fixed inset-x-0 top-0 z-[60] h-0.5 origin-left scale-x-0 bg-gradient-to-r from-amber to-redline" aria-hidden="true" />
+      <div ref={progress} className="fixed inset-x-0 top-0 z-[60] h-0.5 origin-left scale-x-0 bg-gradient-to-r from-racing to-redline" aria-hidden="true" />
       <Header />
       <main id="main">
         <Hero onPick={pick} />

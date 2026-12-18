@@ -15,7 +15,7 @@ const TICKS = Array.from({ length: 13 }, (_, i) => -120 + i * 20);
 
 /**
  * Ignition preloader: the needle sweeps like a cold-start rev, the counter runs 000% → 100%,
- * flashes amber, then the screen splits open vertically to reveal the hero.
+ * flashes racing, then the screen splits open vertically to reveal the hero.
  * Hidden by CSS for no-JS visitors, reduced motion and repeat visits in the same session.
  */
 export default function Preloader() {
@@ -61,8 +61,8 @@ export default function Preloader() {
         )
         .to(q('[data-arc]'), { strokeDashoffset: 0, duration: 1.6, ease: 'power3.inOut' }, 0.2)
         .to(q('[data-needle]'), { rotation: 120, duration: 1.6, ease: 'power3.inOut' }, 0.2)
-        .to(q('[data-arc], [data-needle]'), { stroke: '#F59E0B', duration: 0.12 }, '>-0.05')
-        .to(counter, { color: '#F59E0B', textShadow: '0 0 24px rgba(245,158,11,0.8)', duration: 0.12 }, '<')
+        .to(q('[data-arc], [data-needle]'), { stroke: '#FF1F1F', duration: 0.12 }, '>-0.05')
+        .to(counter, { color: '#FF1F1F', textShadow: '0 0 24px rgba(255,31,31,0.85)', duration: 0.12 }, '<')
         .to(q('[data-flash]'), { opacity: 0.18, duration: 0.08, yoyo: true, repeat: 1 }, '<')
         .to(q('[data-gauge]'), { opacity: 0, scale: 1.04, duration: 0.35, ease: 'power2.in' }, '+=0.15')
         .add(() => openIntro(), '-=0.05')

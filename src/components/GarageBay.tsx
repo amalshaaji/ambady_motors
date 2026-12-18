@@ -70,7 +70,7 @@ export default function GarageBay() {
                 0{i + 1}
               </span>
               <div className="relative">
-                <p className="font-mono text-xs uppercase tracking-[0.2em] text-amber">
+                <p className="font-mono text-xs uppercase tracking-[0.2em] text-racing">
                   Gear {bay.gear} · Spec sheet
                 </p>
                 <h3 id={`bay-${i}`} className="mt-4 font-display text-[clamp(36px,4.4vw,72px)] uppercase leading-[0.9] text-titanium">
@@ -95,13 +95,13 @@ export default function GarageBay() {
         <div className="gear-indicator px-[var(--pad)]" aria-hidden="true">
           <div className="flex justify-between font-mono text-xs tracking-[0.2em]">
             {BAYS.map((bay, i) => (
-              <span key={bay.gear} className={i === gear ? 'text-amber' : i < gear ? 'text-zinc-300' : 'text-zinc-600'}>
+              <span key={bay.gear} className={i === gear ? 'text-racing' : i < gear ? 'text-zinc-300' : 'text-zinc-600'}>
                 {bay.gear}
               </span>
             ))}
           </div>
           <div className="relative mt-3 h-[3px] bg-steel">
-            <div className="gear-fill absolute inset-0 origin-left scale-x-0 bg-gradient-to-r from-amber to-redline" />
+            <div className="gear-fill absolute inset-0 origin-left scale-x-0 bg-gradient-to-r from-racing to-redline" />
           </div>
         </div>
       </div>

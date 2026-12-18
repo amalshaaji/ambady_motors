@@ -80,13 +80,13 @@ export default function Estimator({ checked, onToggle, modelRef }: Props) {
         </p>
         <h2 id="book-title" className="section-title">
           <SplitReveal text="Less downtime." by="words" className="block" />
-          <SplitReveal text="More road time." by="words" className="block text-amber" delay={0.1} />
+          <SplitReveal text="More road time." by="words" className="block text-racing" delay={0.1} />
         </h2>
         <p className="mt-6 max-w-[44ch] text-lg text-zinc-400">Pick your bike, what it needs and when you can come in. We'll turn it into a WhatsApp message for the workshop, and they'll confirm the estimate and slot.</p>
-        <ol className="mt-10 grid border-l-2 border-amber">
+        <ol className="mt-10 grid border-l-2 border-racing">
           {['Choose bike, service and slot', 'Send the details on WhatsApp', 'Confirm your estimate and visit'].map((s, i) => (
             <li key={s} className="flex items-baseline gap-4 py-3 pl-5 text-zinc-300">
-              <b className="font-mono text-sm text-amber">0{i + 1}</b>
+              <b className="font-mono text-sm text-racing">0{i + 1}</b>
               {s}
             </li>
           ))}

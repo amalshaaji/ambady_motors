@@ -16,8 +16,8 @@ function ServiceCard({ service, index, onPick }: { service: Service; index: numb
     <SpotlightCard className={`bento ${SPANS[index]}`} data-bento onPointerEnter={() => setHot(true)} onPointerLeave={() => setHot(false)}>
       <a href="#book" className="flex h-full flex-col p-7" onClick={() => onPick(PICK[index])} onFocus={() => setHot(true)} onBlur={() => setHot(false)}>
         <div className="flex items-start justify-between gap-4">
-          <DecryptedText text={service.code} active={hot} className="font-mono text-xs tracking-[0.16em] text-amber" />
-          <svg className={`shrink-0 text-zinc-500 transition-colors duration-300 ${hot ? 'text-amber' : ''} ${big ? 'size-14' : 'size-9'}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
+          <DecryptedText text={service.code} active={hot} className="font-mono text-xs tracking-[0.16em] text-racing" />
+          <svg className={`shrink-0 text-zinc-500 transition-colors duration-300 ${hot ? 'text-racing' : ''} ${big ? 'size-14' : 'size-9'}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
             <path d={service.icon} />
           </svg>
         </div>
@@ -63,7 +63,7 @@ export default function Services({ onPick }: { onPick: (v: string) => void }) {
           </p>
           <h2 id="services-title" className="section-title">
             <SplitReveal text="Built around" by="words" className="block" />
-            <SplitReveal text="your ride." by="words" className="block text-amber" delay={0.1} />
+            <SplitReveal text="your ride." by="words" className="block text-racing" delay={0.1} />
           </h2>
         </div>
         <p className="max-w-[40ch] text-zinc-400">The right tools, the right attention, and a clear estimate before any work begins.</p>
