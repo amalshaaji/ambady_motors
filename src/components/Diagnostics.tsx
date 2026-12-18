@@ -73,7 +73,7 @@ export default function Diagnostics() {
       </div>
 
       <div className="grid items-center gap-8 lg:grid-cols-[1.5fr_1fr]">
-        <div className="diag-stage relative rounded-sm border border-steel bg-gunmetal p-4 sm:p-8">
+        <div data-wipe className="diag-stage relative rounded-sm border border-steel bg-gunmetal p-4 sm:p-8">
           <div className="diag-grid pointer-events-none absolute inset-0" aria-hidden="true" />
           <div className="relative">
             <BikeSchematic className="w-full stroke-zinc-400 [stroke-width:1.4]" drawClass="diag-draw" />

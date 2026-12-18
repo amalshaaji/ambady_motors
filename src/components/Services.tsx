@@ -66,7 +66,7 @@ export default function Services({ onPick }: { onPick: (v: string) => void }) {
             <SplitReveal text="your ride." by="words" className="block text-racing" delay={0.1} />
           </h2>
         </div>
-        <p className="max-w-[40ch] text-zinc-400">The right tools, the right attention, and a clear estimate before any work begins.</p>
+        <p className="max-w-[40ch] text-zinc-400" data-parallax="30">The right tools, the right attention, and a clear estimate before any work begins.</p>
       </div>
       <div className="grid auto-rows-[minmax(240px,auto)] gap-4 md:grid-cols-2 lg:grid-cols-4">
         {SERVICES.map((s, i) => (

@@ -402,90 +402,170 @@
   transform: scaleX(1);
 }
 
-/* ---------- Garage bay ---------- */
-.bay-head {
+/* ---------- Gearbox (bikes we service) ---------- */
+.gb-head {
   max-width: var(--max);
   margin: 0 auto;
-  padding-top: clamp(64px, 8vw, 110px);
-  padding-bottom: 40px;
+  padding: clamp(64px, 8vw, 110px) var(--pad) 32px;
 }
-.bay-track {
+.gb-stage {
+  position: relative;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--pad) 48px;
+}
+.gb-bike {
+  position: absolute;
+  right: -10%;
+  top: 0;
+  width: 70%;
+  stroke: rgb(255 31 31 / 0.14);
+  stroke-width: 1.3;
+  pointer-events: none;
+}
+.gb-gear,
+.gb-lights {
+  display: none;
+}
+.gb-panels {
+  position: relative;
   display: grid;
   gap: 16px;
-  padding: 0 var(--pad) 40px;
-  max-width: var(--max);
-  margin: 0 auto;
 }
-@media (min-width: 768px) {
-  .bay-track {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-.bay-card {
+.gb-panel {
   position: relative;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 24px;
-  min-height: 460px;
-  padding: clamp(24px, 3vw, 48px);
+  padding: clamp(24px, 3vw, 40px);
+  background: rgb(9 9 11 / 0.7);
+  border: 1px solid var(--color-steel);
+  border-left: 3px solid var(--color-racing);
+}
+.gb-title {
+  margin-top: 14px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: clamp(40px, 6vw, 104px);
+  line-height: 0.88;
+  color: var(--color-titanium);
+}
+.gb-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  font-size: 15px;
+  color: #e4e4e7;
   background: var(--color-carbon);
   border: 1px solid var(--color-steel);
 }
-.bay-art {
-  position: absolute;
-  right: -12%;
-  bottom: -6%;
-  width: 80%;
-  stroke: rgb(255 31 31 / 0.12);
-  stroke-width: 1.4;
-  pointer-events: none;
+.gb-chip i {
+  width: 6px;
+  height: 6px;
+  background: var(--color-racing);
+  box-shadow: 0 0 10px var(--color-racing);
 }
-.bay-num {
-  position: absolute;
-  right: 24px;
-  top: 8px;
-  font-size: clamp(90px, 12vw, 200px);
-  line-height: 1;
-  color: transparent;
-  -webkit-text-stroke: 1px rgb(255 255 255 / 0.08);
+.gb-note {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--pad) 40px;
+  font-size: 12px;
+  color: #71717a;
 }
-.gear-indicator {
-  display: none;
-}
-.garage-bay.is-pinned .bay-inner {
+
+/* Pinned gearbox */
+.gearbox.is-pinned .gb-inner {
   height: 100svh;
   display: flex;
   flex-direction: column;
   padding-top: 72px;
 }
-.garage-bay.is-pinned .bay-head {
-  padding-top: clamp(24px, 4vh, 48px);
-  padding-bottom: clamp(16px, 3vh, 32px);
-  margin: 0;
-  max-width: none;
+.gearbox.is-pinned .gb-head {
+  padding-top: clamp(20px, 4vh, 44px);
+  padding-bottom: 0;
+  width: 100%;
 }
-.garage-bay.is-pinned .bay-track {
-  display: flex;
+.gearbox.is-pinned .gb-stage {
   flex: 1;
   min-height: 0;
-  width: max-content;
-  max-width: none;
-  margin: 0;
+  width: 100%;
+  display: grid;
+  grid-template-columns: clamp(150px, 16vw, 240px) 1fr;
+  align-items: center;
+  gap: clamp(24px, 4vw, 72px);
   padding-bottom: 0;
-  gap: 20px;
-  will-change: transform;
 }
-.garage-bay.is-pinned .bay-card {
-  width: min(78vw, 1040px);
-  min-height: 0;
-  height: 100%;
+.gearbox.is-pinned .gb-bike {
+  top: 50%;
+  translate: 0 -50%;
 }
-.garage-bay.is-pinned .gear-indicator {
+.gearbox.is-pinned .gb-gear {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+}
+.gb-window {
+  height: clamp(130px, 17vw, 230px);
+  overflow: hidden;
+  border-top: 1px solid var(--color-steel);
+  border-bottom: 1px solid var(--color-steel);
+}
+.gb-digits {
+  display: flex;
+  flex-direction: column;
+}
+.gb-digits span {
   display: block;
-  padding-top: 20px;
-  padding-bottom: 24px;
+  height: clamp(130px, 17vw, 230px);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(140px, 19vw, 260px);
+  line-height: 0.92;
+  color: var(--color-racing);
+  text-shadow: 0 0 40px rgb(255 31 31 / 0.35);
+}
+.gb-dial {
+  width: 96px;
+  margin-top: 6px;
+}
+.gearbox.is-pinned .gb-panels {
+  display: block;
+  height: 100%;
+  max-height: 460px;
+}
+.gearbox.is-pinned .gb-panel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+.gearbox.is-pinned .gb-lights {
+  display: block;
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 16px var(--pad) 28px;
+}
+.gb-led {
+  flex: 1;
+  height: 10px;
+  background: #1c1c20;
+  border: 1px solid var(--color-steel);
+  transition: background 0.15s, box-shadow 0.15s;
+}
+.gb-led.is-lit {
+  background: #e4e4e7;
+  box-shadow: 0 0 10px rgb(255 255 255 / 0.4);
+}
+.gb-led.is-red.is-lit {
+  background: var(--color-racing);
+  box-shadow: 0 0 14px var(--color-racing);
+}
+.gearbox.is-pinned .gb-note {
+  display: none;
 }
 
 /* ---------- Spotlight bento ---------- */
@@ -768,4 +848,41 @@ textarea.field {
 .hotspot[data-id='chain'] .hotspot-label {
   bottom: auto;
   top: 100%;
+}
+
+/* ---------- Kinetic scroll band ---------- */
+.scroll-band {
+  overflow: hidden;
+  padding: clamp(18px, 3vw, 40px) 0;
+  border-block: 1px solid var(--color-steel);
+  background: var(--color-carbon);
+}
+.scroll-band-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+.scroll-band span {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(18px, 3vw, 44px);
+  padding-right: clamp(18px, 3vw, 44px);
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: clamp(56px, 10vw, 168px);
+  line-height: 0.9;
+  color: transparent;
+  -webkit-text-stroke: 1px #3f3f46;
+  white-space: nowrap;
+}
+.scroll-band span.is-solid {
+  color: var(--color-titanium);
+  -webkit-text-stroke: 0;
+}
+.scroll-band i {
+  font-style: normal;
+  font-size: 0.3em;
+  color: var(--color-racing);
+  -webkit-text-stroke: 0;
 }

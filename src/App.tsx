@@ -10,6 +10,8 @@ import Diagnostics from './components/Diagnostics.tsx';
 import Metrics from './components/Metrics.tsx';
 import Estimator from './components/Estimator.tsx';
 import { Faq, Footer, Reviews, Workshop } from './components/Info.tsx';
+import ScrollBand from './components/ScrollBand.tsx';
+import { useScrollFx } from './lib/useScrollFx.ts';
 
 /** Lenis smooth scrolling driven by the GSAP ticker so ScrollTrigger stays perfectly in sync. */
 function useSmoothScroll() {
@@ -47,6 +49,7 @@ export default function App() {
     document.querySelectorAll('[data-year]').forEach(el => (el.textContent = String(new Date().getFullYear())));
   }, []);
   useSmoothScroll();
+  useScrollFx();
 
   useGSAP(() => {
     const mm = gsap.matchMedia();
@@ -75,10 +78,13 @@ export default function App() {
       <main id="main">
         <Hero onPick={pick} />
         <GarageBay />
+        <ScrollBand words={['Service', 'Diagnose', 'Repair', 'Ride']} />
         <Services onPick={pick} />
         <Diagnostics />
+        <ScrollBand words={['Honda', 'Hero', 'Bajaj', 'TVS', 'Yamaha', 'Suzuki', 'KTM']} reverse />
         <Metrics />
         <Estimator checked={checked} onToggle={toggle} modelRef={modelRef} />
+        <ScrollBand words={['Thiruvambady', 'Alappuzha', 'Kerala']} />
         <Faq />
         <Workshop />
       </main>

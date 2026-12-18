@@ -95,7 +95,7 @@ export function Workshop() {
           </a>
         </div>
       </div>
-      <div className="border border-steel bg-gunmetal p-3" data-rise>
+      <div className="border border-steel bg-gunmetal p-3" data-wipe>
         <div className="flex justify-between px-1 pb-3 font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-500">
           <span className="text-racing">Workshop location</span>
           <span>Alappuzha / Kerala</span>
