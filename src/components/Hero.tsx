@@ -14,7 +14,7 @@ const rays: [number, number, string | number][] = [
   [-9,-8,'touring'], [9,-4,'fins'], [-1,8,3], [7,7,'twin'],
 ]
 
-const duration = 26000
+const duration = 18000
 const start = 6
 const end = 64
 
