@@ -32,20 +32,44 @@ function useSmoothScroll() {
   });
 }
 
-/** Scroll-led motion for the whole page: reveals, staggered groups and photo parallax. */
+/**
+ * Scroll-led motion for the whole page: reveals, staggered groups and photo parallax.
+ * Distances and timings are shared so every section moves with the same rhythm.
+ * Phones get a shorter travel distance so reveals feel calm on small screens.
+ */
+const REVEAL = { duration: 0.9, start: 'top 85%', clearProps: 'transform' } as const;
+
 function usePageMotion() {
   useGSAP(() => {
     const mm = gsap.matchMedia();
     mm.add(MOTION_OK, () => {
+      const wide = window.matchMedia('(min-width: 768px)').matches;
+      const rise = wide ? 32 : 18;
+      const drop = wide ? 24 : 14;
+
       gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach(el => {
-        gsap.from(el, { y: 40, opacity: 0, duration: 1.1, ease: THROTTLE, scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
+        gsap.from(el, {
+          y: rise,
+          opacity: 0,
+          ease: THROTTLE,
+          ...REVEAL,
+          scrollTrigger: { trigger: el, start: REVEAL.start, once: true }
+        });
       });
       gsap.utils.toArray<HTMLElement>('[data-stagger]').forEach(group => {
-        gsap.from(Array.from(group.children), { y: 28, opacity: 0, duration: 1, ease: THROTTLE, stagger: 0.09, scrollTrigger: { trigger: group, start: 'top 85%', once: true } });
+        gsap.from(Array.from(group.children), {
+          y: drop,
+          opacity: 0,
+          duration: 0.9,
+          ease: THROTTLE,
+          stagger: 0.07,
+          clearProps: 'transform',
+          scrollTrigger: { trigger: group, start: 'top 85%', once: true }
+        });
       });
       gsap.utils.toArray<HTMLElement>('[data-parallax]').forEach(el => {
         const img = el.querySelector('img');
-        if (img) gsap.fromTo(img, { yPercent: -8, scale: 1.12 }, { yPercent: 8, scale: 1.12, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } });
+        if (img) gsap.fromTo(img, { yPercent: -6, scale: 1.1 }, { yPercent: 6, scale: 1.1, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } });
       });
     });
     return () => mm.revert();
