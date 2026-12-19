@@ -18,6 +18,13 @@
   --f-display: 'Fraunces', Georgia, 'Times New Roman', serif;
   --f-body: 'Manrope', 'Helvetica Neue', Arial, sans-serif;
   --f-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  /* Type scale: section labels, section headlines, body lede */
+  --t-label: 11px;
+  --t-label-track: 0.2em;
+  --t-title: clamp(44px, 6vw, 96px);
+  --t-title-lh: 0.95;
+  --t-title-track: -0.01em;
+  --t-lede: clamp(17px, 1.5vw, 20px);
 }
 
 *,
@@ -141,8 +148,8 @@ a {
   align-items: center;
   gap: 12px;
   margin-bottom: 22px;
-  font: 500 11px/1.4 var(--f-mono);
-  letter-spacing: 0.14em;
+  font: 500 var(--t-label)/1.4 var(--f-mono);
+  letter-spacing: var(--t-label-track);
   text-transform: uppercase;
   color: var(--accent);
 }
@@ -155,10 +162,11 @@ a {
 }
 .section-title {
   font-family: var(--f-display);
-  font-weight: 400;
-  font-size: clamp(44px, 6vw, 96px);
-  line-height: 0.98;
-  letter-spacing: -0.02em;
+  font-weight: 600;
+  font-size: var(--t-title);
+  line-height: var(--t-title-lh);
+  letter-spacing: var(--t-title-track);
+  text-transform: uppercase;
   font-variation-settings: 'opsz' 144, 'SOFT' 50;
   color: var(--fg);
 }
@@ -169,7 +177,7 @@ a {
 .lede {
   max-width: 52ch;
   margin-top: 24px;
-  font-size: clamp(17px, 1.5vw, 20px);
+  font-size: var(--t-lede);
   line-height: 1.6;
   color: var(--fg-2);
 }
