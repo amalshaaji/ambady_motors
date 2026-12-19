@@ -79,15 +79,20 @@ export default function App() {
     <a className="skip" href="#services">Skip to services</a>
     <header className="site-head gutter flex items-center justify-between">
       <div className="reading-progress" aria-hidden="true" />
-      <Brand />
-      <nav className="desktop-nav flex" aria-label="Main">
-        {links.map(([label, id]) => <a className="magnet" href={'#' + id} key={id}>{label}</a>)}
-      </nav>
-      <div className="head-actions flex items-center">
-        <button className="magnet enquiry" onClick={book}>Enquiry<span className="long"> List</span> <span aria-live="polite" className="mono"><span key={list.length}>[{list.length}]</span></span></button>
-        <button className="pill" onClick={book}>Book Bay <Arrow direction="out" /></button>
-        <button className="menu" aria-label="Open menu" onClick={() => open({ kind: 'menu' })}><span/><span/></button>
+      <div className="head-brand flex items-center">
+        <Brand />
+        <span className="head-divider" aria-hidden="true" />
+        <a className="search-button" href="#index" aria-label="Search services" title="Browse services">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+        </a>
       </div>
+      <nav className="desktop-nav flex items-center" aria-label="Main">
+        {links.map(([label, id]) => <a href={'#' + id} key={id}>{label}</a>)}
+        <a href="#reviews">Reviews</a>
+        <button className="nav-enquiry" onClick={book}>Enquiry List <span aria-live="polite">[{list.length}]</span></button>
+        <button className="nav-book" onClick={book}>Book Bay <Arrow direction="out" /></button>
+      </nav>
+      <button className="menu" aria-label="Open menu" onClick={() => open({ kind: 'menu' })}><span/><span/></button>
     </header>
     <main>
       <Hero />

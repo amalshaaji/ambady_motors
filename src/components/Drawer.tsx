@@ -63,7 +63,7 @@ export function Drawer({ panel, open, selection }: Props) {
       </div>
       {panel?.kind === 'menu' && <nav>
         <h2 className="sr-only" id="panel-title">Navigation</h2>
-        {[...links, ['Service Index','index'], ['Find Us','location'], ['FAQ','faq'], ['Contact','contact']].map(([name, id]) => <a href={'#' + id} key={id} onClick={close}>{name}<Arrow direction="out" /></a>)}
+        {[...links, ['Service Index','index'], ['Find Us','location'], ['Reviews','reviews'], ['FAQ','faq'], ['Contact','contact']].map(([name, id]) => <a href={'#' + id} key={id} onClick={close}>{name}<Arrow direction="out" /></a>)}
         <button className="pill" onClick={book}>Book Bay <Arrow direction="out" /></button>
       </nav>}
       {panel?.kind === 'enquiry' && <Enquiry selection={selection} close={close} />}
