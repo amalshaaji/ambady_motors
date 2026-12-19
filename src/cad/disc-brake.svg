@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" fill="none" stroke="currentColor" stroke-width=".95" stroke-linejoin="round">
+  <defs>
+    <g id="sector">
+      <circle cy="-31" r="4"/><circle cy="-31" r="2.5"/>
+      <path d="M-6-39q-12-18-2-21l25 4q14 5 0 13L4-38Z"/>
+      <circle cy="-66" r="4.5"/><circle cy="-66" r="2.8"/>
+      <g id="drill"><circle cy="-86" r="2"/><circle cx="4" cy="-80" r="2"/><circle cx="8" cy="-74" r="2"/></g>
+      <use href="#drill" transform="rotate(12)"/><use href="#drill" transform="rotate(24)"/><use href="#drill" transform="rotate(36)"/><use href="#drill" transform="rotate(48)"/>
+    </g>
+  </defs>
+  <path d="M28 111h261M144 4v212M59 196 231 24" stroke-width=".55" stroke-dasharray="10 4 2 4"/>
+  <g transform="translate(144 111) skewY(-12) scale(.91 1)">
+    <circle cx="7" cy="4" r="93"/><circle cx="4" cy="2" r="93"/>
+    <circle r="93" fill="var(--paper)"/><circle r="91"/><circle r="71"/><circle r="68"/><circle r="63"/><circle r="35"/><circle r="23"/><circle r="20"/>
+    <path d="M-17 10A20 20 0 0 1 20-5M-96 0H96M0-97V97" stroke-width=".55" stroke-dasharray="5 2"/>
+    <use href="#sector"/><use href="#sector" transform="rotate(60)"/><use href="#sector" transform="rotate(120)"/><use href="#sector" transform="rotate(180)"/><use href="#sector" transform="rotate(240)"/><use href="#sector" transform="rotate(300)"/>
+  </g>
+  <g transform="translate(212 40) rotate(24)">
+    <path fill="var(--paper)" d="m0 8 21-12 26 7 10 18v39L47 77l-23 15-25-4-6-15V19Z"/>
+    <path d="m0 8 25 5 12 13v48L24 92m13-66 20-5M25 13 47 3M37 74l20-14M5 10 25-3M11 10 31-1M18 12 38 1M40 31l13-4v27l-13 9ZM44 30v30M49 29v29"/>
+    <rect x="-3" y="17" width="35" height="65" rx="13"/>
+    <circle cx="14" cy="34" r="13"/><circle cx="14" cy="34" r="10"/><circle cx="14" cy="65" r="13"/><circle cx="14" cy="65" r="10"/>
+    <path d="M8 32h12v4H8zm0 31h12v4H8z"/>
+  </g>
+  <path stroke-width=".55" d="M61 97V24h125m-130 6h126M57 34l8-8m84 8-8-8m112 36 21-21h26M206 184h72m-82-8 10 8"/>
+</svg>

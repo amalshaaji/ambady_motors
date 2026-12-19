@@ -1,73 +1,161 @@
-import { useRef } from 'react';
-import { gsap, useGSAP, introReady, MOTION_OK, THROTTLE } from '../lib/motion.ts';
-import { PHONE } from '../lib/data.ts';
-import Magnet from './bits/Magnet.tsx';
+import { useEffect, useRef, useState } from 'react'
+import gsap from 'gsap'
+import { Arrow, Drawing } from './Elements'
 
-/** Full-height opening: the photo settles, the title rises line by line, then the copy fades in. */
-export default function Hero() {
-  const root = useRef<HTMLElement>(null);
+// Rays are grouped by depth, alternating wide and steep paths to keep
+// the photos distributed around the headline throughout the loop.
+const rays: [number, number, string | number][] = [
+  [-46,-18,'rim'], [12,49,'chain'], [44,-28,'bronze'], [-30,42,'workshop'],
+  [34,15,'superbike'], [-12,-36,'chrome'], [-37,9,2], [25,-33,'sport'],
+  [-24,-16,'bench'], [5,-27,1], [-10,28,'build'], [19,25,'enfield'],
+  [22,-10,'garage'], [-20,16,'roadster'], [21,6,'bay'], [-17,-23,'classic'],
+  [-4,-17,'sensors'], [8,16,'injection'], [-16,-6,0], [14,-15,'tools'],
+  [13,10,'lighting'], [-13,5,'exhaust'], [5,-12,'engine'], [-6,11,'service'],
+  [-9,-8,'touring'], [9,-4,'fins'], [-1,8,3], [7,7,'twin'],
+]
 
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add(MOTION_OK, () => {
-        const tl = gsap.timeline({ paused: true, defaults: { ease: THROTTLE } });
-        tl.from('.hero__media img', { scale: 1.16, duration: 2.6 }, 0)
-          .from('.hero__line > span', { yPercent: 110, duration: 1.4, stagger: 0.12 }, 0.3)
-          .from('[data-hero]', { y: 22, opacity: 0, duration: 1, stagger: 0.08 }, 0.9);
-        introReady.then(() => tl.play());
+const duration = 26000
+const start = 6
+const end = 64
 
-        const st = { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true };
-        gsap.to('.hero__inner', { yPercent: -18, opacity: 0.2, ease: 'none', scrollTrigger: st });
-        gsap.to('.hero__media img', { yPercent: 12, ease: 'none', scrollTrigger: st });
-      });
-      return () => mm.revert();
-    },
-    { scope: root }
-  );
+function smooth(value: number) {
+  const t = Math.max(0, Math.min(1, value))
+  return t * t * (3 - 2 * t)
+}
 
-  return (
-    <section ref={root} id="top" className="hero tone-dark" aria-labelledby="hero-title">
-      <div className="hero__media" aria-hidden="true">
-        <picture>
-          <source media="(max-width: 699px)" srcSet="/assets/photos/hero-mobile.webp" />
-          <img src="/assets/photos/hero.webp" alt="" width="1920" height="1080" fetchPriority="high" />
-        </picture>
+// Keep the same overall cycle so nearby photos don't bunch up over time.
+// Each path bends slightly across its ray and eases at a different point.
+function position(i: number, progress: number) {
+  const [x, y] = rays[i]
+  const seed = i * 2.4
+  const angle = progress * Math.PI * 2
+  const timing = progress + .021 * (Math.sin(angle + seed) - Math.sin(seed))
+  const depth = start * (end / start) ** timing
+  const ratio = depth / Math.max(Math.abs(x), Math.abs(y))
+  const bend = .065 * Math.sin(angle + seed) * Math.sin(progress * Math.PI)
+  const left = (x - y * bend) * ratio
+  const top = (y + x * bend) * ratio
+  const proximity = smooth((depth - 10) / 29)
+  const scale = depth / 42 * (.88 + .19 * proximity)
+  return {
+    transform: 'translate3d(' + left + 'vw,' + top + 'svh,0) scale(' + scale + ')',
+    opacity: smooth((depth - start) / 13) * (.56 + .44 * proximity) * smooth((end - depth) / 18),
+  }
+}
+
+function phase(i: number) {
+  const [x, y] = rays[i]
+  return Math.log(Math.max(Math.abs(x), Math.abs(y)) / start) / Math.log(end / start)
+}
+
+// Sample once and let the browser interpolate between keyframes.
+function floatTile(tile: Element, i: number) {
+  const frames = Array.from({ length: 81 }, (_, step) => position(i, step / 80))
+  return tile.animate(frames, { duration, iterations: Infinity, delay: -duration * phase(i) })
+}
+
+// Moving the inner artwork lets the tile's existing perspective scale
+// amplify the pointer offset for close images and soften it for distant ones.
+function pointerParallax(field: HTMLElement) {
+  const hero = field.closest('section')!
+  const media = gsap.matchMedia()
+  let paused = false
+  let freeze = () => {}
+  media.add('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)', () => {
+    const artwork = field.querySelectorAll('.tile > *')
+    const options = { duration: .95, ease: 'power3.out' }
+    const moveX = gsap.quickTo(artwork, 'x', options)
+    const moveY = gsap.quickTo(artwork, 'y', options)
+    freeze = () => { moveX.tween.pause(); moveY.tween.pause() }
+    function move(event: PointerEvent) {
+      if (paused || event.pointerType !== 'mouse') return
+      const { left, top, width, height } = hero.getBoundingClientRect()
+      moveX((.5 - (event.clientX - left) / width) * 36)
+      moveY((.5 - (event.clientY - top) / height) * 24)
+    }
+    function center() {
+      if (!paused) { moveX(0); moveY(0) }
+    }
+    hero.addEventListener('pointermove', move)
+    hero.addEventListener('pointerleave', center)
+    window.addEventListener('blur', center)
+    return () => {
+      freeze = () => {}
+      hero.removeEventListener('pointermove', move)
+      hero.removeEventListener('pointerleave', center)
+      window.removeEventListener('blur', center)
+    }
+  })
+  return {
+    pause(value: boolean) { paused = value; if (paused) freeze() },
+    destroy() { media.revert() },
+  }
+}
+
+export function Hero() {
+  const stage = useRef<HTMLDivElement>(null)
+  const [paused, setPaused] = useState(false)
+  const playback = useRef<(paused: boolean) => void>(() => {})
+  useEffect(() => {
+    const field = stage.current!
+    const pointer = pointerParallax(field)
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let animations: Animation[] = []
+    let visible = false
+    let stopped = false
+    function sync() {
+      for (const animation of animations) {
+        if (!visible || stopped || document.hidden) animation.pause()
+        else animation.play()
+      }
+    }
+    function configure() {
+      animations.forEach(animation => animation.cancel())
+      animations = preference.matches ? [] : Array.from(field.children, floatTile)
+      sync()
+    }
+    playback.current = value => { stopped = value; pointer.pause(value); sync() }
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting
+      sync()
+    })
+    observer.observe(field)
+    preference.addEventListener('change', configure)
+    document.addEventListener('visibilitychange', sync)
+    configure()
+    return () => {
+      pointer.destroy()
+      observer.disconnect()
+      preference.removeEventListener('change', configure)
+      document.removeEventListener('visibilitychange', sync)
+      animations.forEach(animation => animation.cancel())
+    }
+  }, [])
+  useEffect(() => { playback.current(paused) }, [paused])
+
+  return <section className="hero gutter" aria-label="Ambady Motors workshop">
+    <div className="flight-mask" aria-hidden="true">
+      <div className="flight" ref={stage}>
+        {rays.map(([,,asset], i) => <div key={i} className="tile" style={position(i, phase(i))}>
+          {typeof asset === 'number' ? <Drawing index={asset} /> :
+            <img src={'/photos/hero/' + asset + '.webp'} className={asset} alt="" width="320" height="400" />}
+        </div>)}
       </div>
-
-      <p className="hero__meta" data-hero>
-        <span>Thiruvambady, Alappuzha</span>
-        <span>Multi-brand two-wheeler garage · 25+ years</span>
-      </p>
-
-      <div className="hero__inner">
-        <p className="label" data-hero>
-          Precision care for every ride
-        </p>
-        <h1 id="hero-title" className="hero__title">
-          <span className="hero__line">
-            <span>Ambady</span>
-          </span>
-          <span className="hero__line">
-            <span>
-              <em>Motors</em>
-            </span>
-          </span>
-        </h1>
-        <div className="hero__row" data-hero>
-          <p className="hero__sub">Clear estimates. Genuine spares. Honest work for scooters, commuters and sports bikes.</p>
-          <div className="hero__actions">
-            <Magnet radius={60}>
-              <a href="#book" className="btn">
-                Book via WhatsApp <span aria-hidden="true">↗</span>
-              </a>
-            </Magnet>
-            <a href={`tel:+${PHONE}`} className="btn btn--ghost">
-              Call the workshop
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
+    </div>
+    <h1>Precision Care for Two&nbsp;Wheels, Built to Endure<span className="accent">.</span></h1>
+    <div className="hero-meta flex items-center justify-between">
+      <span className="location flex items-center">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+          <circle cx="12" cy="12" r="8"/><path d="M12 0v7m0 10v7M0 12h7m10 0h7"/><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none" />
+        </svg>
+        Engineered in Thiruvampady, Alappuzha
+      </span>
+      <button className="motion-switch circle" aria-label={paused ? 'Play animation' : 'Pause animation'} onClick={() => setPaused(!paused)}>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d={paused ? 'M4 1L15 8 4 15Z' : 'M3 2h3v12H3zm7 0h3v12h-3z'}/>
+        </svg>
+      </button>
+      <a href="#services" className="scroll-cue flex items-center">Scroll to Explore <Arrow direction="down" /></a>
+    </div>
+  </section>
 }

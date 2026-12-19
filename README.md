@@ -1,32 +1,15 @@
 # Ambady Motors
 
-The workshop website for Ambady Motors, built with Vite, React, TypeScript, Tailwind CSS, GSAP (ScrollTrigger, CustomEase, SplitText) and Lenis smooth scrolling. React Bits-style components (SplitReveal, SpotlightCard, Magnet, CountUp, DecryptedText) live in `src/components/bits`.
+Run `npm ci` and `npm run dev` for local development. Run `npm run build` to type-check, bundle and prerender the page into `dist/`. Run `npm run preview` to inspect it on port 4173.
 
-The page is pre-rendered to static HTML at build time, so every heading, FAQ and business detail is in `dist/index.html` for search engines and visitors without JavaScript. React then hydrates the page for the estimator, opening-hours badge and animations. Visitors who prefer reduced motion get no preloader, no smooth scrolling and no pinned sections; phones get a vertical stack instead of the horizontal garage bay.
+## Workshop content
 
-## Develop
+- Edit the service catalogue, durations, and checklists in `src/lib/workshop.ts`. Confirm the turnaround times with the workshop before publishing.
+- Keep the footer details in `src/App.tsx` and the AutoRepair schema in `index.html` in sync. Verify the phone and Maps link when changing workshop details.
+- The responsive Unsplash assets are in `public/photos` with a source list. Original inline illustrations live in `src/cad`.
+- The drawer saves selected service names in local storage. The bike model, date and notes are included in a WhatsApp draft only on submission. The workshop must still confirm the appointment.
+- Motion is set up in `src/lib/useChoreography.ts`. With reduced motion enabled, the site uses native scrolling without parallax, sticky photo panels or slide animations.
 
-```bash
-npm install
-npm run dev
-```
+## Release checks
 
-## Build and preview
-
-```bash
-npm run build
-npm run preview
-```
-
-`npm run build` builds the client, renders the app on the server and writes the result into `dist/index.html` (see `scripts/prerender.mjs`).
-
-## Where things live
-
-- `index.html`: page template with SEO metadata and the LocalBusiness/FAQ JSON-LD.
-- `src/lib/data.ts`: phone number, links, services, bike categories, inspection points, metrics and FAQ text. Keep FAQ text in step with the JSON-LD.
-- `src/lib/hours.ts`: India-time opening-hours logic.
-- `src/lib/motion.ts`: GSAP plugin registration, the `throttle` CustomEase and the preloader hand-off.
-- `src/components/`: one file per section (Preloader, Hero, GarageBay, Services, Diagnostics, Metrics, Estimator, Info).
-- `public/`: images, fonts (with licences), favicons, robots.txt, sitemap.xml, llms.txt and 404.html, copied to `dist/` as-is.
-
-Production: https://ambadymotors.online/ . GitHub main deploys automatically through Vercel, which runs `npm run build` and serves `dist/` (see `vercel.json`).
+Test the navigation and drawer at phone and desktop widths. Expand the index, add and remove services, reload and check the count. Preview a checklist in print mode. Check the WhatsApp draft with a bike model, date and notes. Verify that Sunday dates are blocked.

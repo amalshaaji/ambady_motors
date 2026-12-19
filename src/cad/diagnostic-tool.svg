@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" fill="none" stroke="currentColor" stroke-width=".95" stroke-linejoin="round">
+  <defs>
+    <g id="pin"><rect width="4" height="3"/><path d="M1 2h2"/></g>
+    <g id="pins"><use href="#pin"/><use href="#pin" x="6"/><use href="#pin" x="12"/><use href="#pin" x="18"/><use href="#pin" x="24"/><use href="#pin" x="30"/><use href="#pin" x="36"/><use href="#pin" x="42"/></g>
+  </defs>
+  <path d="M86 65C51-10 260-7 241 73S140 33 256 37q53 3 0 72M92 63C60 0 253-1 235 71S154 42 255 43q43 2-5 63"/>
+  <g transform="translate(35 81) rotate(-18) skewX(-6)">
+    <rect x="38" y="-18" width="22" height="24" rx="4"/>
+    <path d="M38-14h22m-22 4h22M38-6h22"/>
+    <path fill="var(--paper)" d="m0 7 12-8h85l7 7v112l-13 8H6l-6-6Z"/>
+    <rect width="95" height="126" rx="7"/><rect x="5" y="5" width="85" height="116" rx="5"/>
+    <rect x="11" y="14" width="73" height="56" rx="3"/><rect x="15" y="18" width="65" height="48"/>
+    <path d="M18 48h13l3-7 4 11 6-25 6 33 5-18 3 6h19M18 23h13m3 0h6M94 15l10-7m-10 105 10-6M13 106h17v8H13zm52 0h17v8H65zM13 80h17v8H13zm52 0h17v8H65z"/>
+    <circle cx="47" cy="96" r="14"/><circle cx="47" cy="96" r="8"/><circle cx="47" cy="96" r="6"/>
+    <path d="M98 28v65m3-67v65M20 10h53"/>
+  </g>
+  <g transform="translate(212 89) rotate(21)">
+    <path fill="var(--paper)" d="M20 0h16v15l21 10v27l6 5-4 18H-3l-4-18 6-5V25l21-10Z"/>
+    <path d="M20 4h16M20 8h16m-16 4h16M-1 25h58M-1 29h58M-1 33h58M-1 50h58M-7 57h70M-3 60h62l-3 12H0Z"/>
+    <use href="#pins" x="5" y="62"/><use href="#pins" x="5" y="67"/>
+    <path d="M8 35v12m5-12v12m5-12v12m20-12v12m5-12v12m5-12v12"/>
+  </g>
+  <path stroke-width=".55" d="M34 89v112m49 5H27m7-124v-9h25M30 77l8-8m-8 141 8-8M202 173v24m53-8v8m-61-6h70m-66 4 8-8m45 8 8-8"/>
+</svg>
