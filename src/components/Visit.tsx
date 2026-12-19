@@ -1,7 +1,7 @@
 import { maps, phone } from '../lib/workshop'
 import { Arrow } from './Elements'
 
-const reviewUrl = 'https://g.page/r/CedBA0xgrBVcEBM/review'
+const reviewUrl = 'https://g.page/r/CedBA0xgrBVcEAE/review'
 
 const questions = [
   ['How do I book a service bay?', 'Select services in the Service Index or choose Book Bay for a general assessment. Enter your bike model and preferred date, then send the enquiry on WhatsApp. We’ll reply to confirm your slot.'],
@@ -13,6 +13,15 @@ const questions = [
 
 export function Visit() {
   return <>
+    <section id="reviews" className="reviews gutter" aria-labelledby="reviews-title">
+      <div>
+        <p className="eyebrow">Your experience matters</p>
+        <h2 id="reviews-title">Enjoyed your visit<span className="accent">?</span></h2>
+        <p>Your feedback helps other riders find a workshop they can trust.</p>
+        <a className="pill" href={reviewUrl} target="_blank" rel="noreferrer">Leave a Google Review <Arrow direction="out" /></a>
+      </div>
+      <div className="review-mark" aria-hidden="true"><span>G</span><span>★★★★★</span></div>
+    </section>
     <section id="location" className="visit gutter" aria-labelledby="visit-title">
       <div>
         <p className="eyebrow">Thiruvampady, Kerala</p>
