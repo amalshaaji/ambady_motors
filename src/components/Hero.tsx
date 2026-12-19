@@ -66,15 +66,22 @@ function pointerParallax(field: HTMLElement) {
     const options = { duration: .95, ease: 'power3.out' }
     const moveX = gsap.quickTo(artwork, 'x', options)
     const moveY = gsap.quickTo(artwork, 'y', options)
-    freeze = () => { moveX.tween.pause(); moveY.tween.pause() }
+    const tiltX = gsap.quickTo(artwork, 'rotationX', { ...options, duration: 1.2 })
+    const tiltY = gsap.quickTo(artwork, 'rotationY', { ...options, duration: 1.2 })
+    freeze = () => { moveX.tween.pause(); moveY.tween.pause(); tiltX.tween.pause(); tiltY.tween.pause() }
     function move(event: PointerEvent) {
       if (paused || event.pointerType !== 'mouse') return
       const { left, top, width, height } = hero.getBoundingClientRect()
       moveX((.5 - (event.clientX - left) / width) * 36)
-      moveY((.5 - (event.clientY - top) / height) * 24)
+      const pointerX = (event.clientX - left) / width - .5
+      const pointerY = (event.clientY - top) / height - .5
+      moveY(pointerX * -5)
+      tiltX(pointerY * -5)
+      tiltY(pointerX * 7)
+      moveY(pointerY * 24)
     }
     function center() {
-      if (!paused) { moveX(0); moveY(0) }
+      if (!paused) { moveX(0); moveY(0); tiltX(0); tiltY(0) }
     }
     hero.addEventListener('pointermove', move)
     hero.addEventListener('pointerleave', center)
