@@ -21,8 +21,9 @@ export function useChoreography(locked: boolean) {
         lenis.on('scroll', ScrollTrigger.update)
 
         gsap.timeline({ defaults: { ease: 'power3.out' } })
-          .from('.hero h1', { opacity: 0, duration: .8 })
-          .from('.hero-meta > *', { opacity: 0, y: 12, stagger: .06, duration: .55 }, .28)
+          .from('.hero h1', { opacity: 0, y: 14, duration: .42 })
+          .from('.hero-meta > *', { opacity: 0, y: 8, stagger: .04, duration: .32 }, .12)
+        gsap.from('.tile', { opacity: 0, scale: .78, duration: .42, stagger: { amount: .34, from: 'random' }, ease: 'power2.out' })
         // Keep the headline and controls independent of the photo transition.
         gsap.timeline({
           scrollTrigger: { trigger: '.hero', start: 0, end: 'bottom 35%', scrub: true },
@@ -34,7 +35,7 @@ export function useChoreography(locked: boolean) {
         })
         document.querySelectorAll('.division-head').forEach(trigger => {
           gsap.timeline({ scrollTrigger: { trigger, start: 'top 90%' } })
-            .from(trigger.children, { opacity: 0, y: 18, duration: .6, stagger: .08, ease: 'power3.out' })
+            .from(trigger.children, { opacity: 0, y: 18, duration: .38, stagger: .045, ease: 'power2.out' })
             .fromTo(trigger, { '--rule': 0 }, { '--rule': 1, duration: .85, ease: 'power3.inOut' }, 0)
         })
         document.querySelectorAll('.process .drawing, footer .drawing').forEach(trigger => {
@@ -46,7 +47,7 @@ export function useChoreography(locked: boolean) {
             scrollTrigger: { trigger, start: 'top 90%' },
           })
         })
-        gsap.from('.category h3', { opacity: 0, y: 22, duration: .65, stagger: .075, ease: 'power3.out',
+        gsap.from('.category h3', { opacity: 0, y: 22, duration: .42, stagger: .045, ease: 'power2.out',
           scrollTrigger: { trigger: '.directory', start: 'top 88%' } })
         document.querySelectorAll<HTMLElement>('[data-parallax]').forEach(trigger => {
           gsap.fromTo(trigger.querySelector('.photo'), { scale: 1.15, yPercent: -5 }, {
@@ -55,7 +56,7 @@ export function useChoreography(locked: boolean) {
           })
         })
         document.querySelectorAll('[data-rise]').forEach(trigger => {
-          gsap.from(trigger, { opacity: 0, y: 28, duration: .85, ease: 'power3.out',
+          gsap.from(trigger, { opacity: 0, y: 18, duration: .48, ease: 'power2.out',
             scrollTrigger: { trigger, start: 'top 94%' } })
         })
         let refresh = 0
