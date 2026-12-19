@@ -50,7 +50,7 @@ function Footer({ book }: { book: () => void }) {
       <section><Drawing index={3} /><h3>Directions</h3><a href={maps} target="_blank" rel="noreferrer">Google Maps <Arrow direction="out" /></a></section>
     </div>
     <div className="footer-bottom flex justify-between items-center">
-      <Brand /><nav className="flex flex-wrap">{[...links, ["Find Us","location"], ["FAQ","faq"]].map(([name,id]) => <a href={'#' + id} key={id}>{name}</a>)}</nav>
+      <Brand /><nav className="flex flex-wrap">{[...links, ["Find Us","location"], ["Reviews","reviews"], ["FAQ","faq"]].map(([name,id]) => <a href={'#' + id} key={id}>{name}</a>)}</nav>
     </div>
   </footer>
 }

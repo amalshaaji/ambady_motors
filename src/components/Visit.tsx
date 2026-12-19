@@ -1,6 +1,8 @@
 import { maps, phone } from '../lib/workshop'
 import { Arrow } from './Elements'
 
+const reviewUrl = 'https://g.page/r/CedBA0xgrBVcEBM/review'
+
 const questions = [
   ['How do I book a service bay?', 'Select services in the Service Index or choose Book Bay for a general assessment. Enter your bike model and preferred date, then send the enquiry on WhatsApp. We’ll reply to confirm your slot.'],
   ['Do you service both bikes and scooters?', 'Yes. We work on daily commuters, scooters, touring bikes and performance motorcycles. Share your make, model and year so we can check parts availability.'],

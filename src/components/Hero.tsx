@@ -142,7 +142,7 @@ export function Hero() {
         </div>)}
       </div>
     </div>
-    <h1>Precision Care for Two&nbsp;Wheels, Built to Endure<span className="accent">.</span></h1>
+    <h1>Two Wheels. One Trusted Workshop<span className="accent">.</span></h1>
     <div className="hero-meta flex items-center justify-between">
       <span className="location flex items-center">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
