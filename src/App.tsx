@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
 import { gsap, ScrollTrigger, useGSAP, MOTION_OK, THROTTLE, openIntro } from './lib/motion.ts';
 import Header from './components/Header.tsx';
+import SectionIndex from './components/SectionIndex.tsx';
 import Hero from './components/Hero.tsx';
 import BikesGrid from './components/BikesGrid.tsx';
 import Services from './components/Services.tsx';
@@ -76,6 +77,7 @@ export default function App() {
         Skip to content
       </a>
       <Header />
+      <SectionIndex />
       <main id="main">
         <Hero />
         <BikesGrid />
