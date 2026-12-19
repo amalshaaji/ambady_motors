@@ -81,10 +81,6 @@ export default function App() {
       <div className="reading-progress" aria-hidden="true" />
       <div className="head-brand flex items-center">
         <Brand />
-        <span className="head-divider" aria-hidden="true" />
-        <a className="search-button" href="#index" aria-label="Search services" title="Browse services">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
-        </a>
       </div>
       <nav className="desktop-nav flex items-center" aria-label="Main">
         {links.map(([label, id]) => <a href={'#' + id} key={id}>{label}</a>)}

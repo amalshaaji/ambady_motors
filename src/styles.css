@@ -28,9 +28,6 @@ h1,h2,h3,h4,.about-closing{font:500 3vw/1.1 var(--display);letter-spacing:-.04em
 .site-head{position:sticky;top:0;background:var(--paper);height:var(--bar);z-index:10;font-size:clamp(12px,.78vw,15px);font-weight:500;letter-spacing:-.02em;padding-inline:max(1.8vw,var(--edge))}
 .head-brand{height:100%;flex:none}
 .head-brand .brand{width:clamp(140px,10vw,190px)}
-.head-divider{height:36px;border-left:1px solid var(--line);margin-left:20px}
-.search-button{height:44px;width:50px;display:grid;place-items:center}
-.search-button:hover{color:var(--accent)}
 .brand{width:clamp(210px,18vw,330px)}
 .brand svg{width:100%;height:auto;overflow:hidden}
 .desktop-nav{position:static;translate:0;gap:2px;margin-left:auto}
@@ -152,8 +149,6 @@ input,textarea{display:block;width:100%;padding:12px;border:1px solid #16161544;
 @media(max-width:767px){
  :root{--edge:5vw;--bar:68px}
  .head-brand .brand{width:min(40vw,190px)}
- .head-divider{height:30px;margin-left:10px}
- .search-button{width:36px}
  .menu{margin-left:auto}
  .desktop-nav{display:none}
  .site-head{font-size:13px}
