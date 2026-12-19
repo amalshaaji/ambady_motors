@@ -101,7 +101,9 @@ function pointerParallax(field: HTMLElement) {
 
 export function Hero() {
   const stage = useRef<HTMLDivElement>(null)
+  const sound = useRef<HTMLAudioElement>(null)
   const [paused, setPaused] = useState(false)
+  const [soundPlayed, setSoundPlayed] = useState(false)
   const playback = useRef<(paused: boolean) => void>(() => {})
   useEffect(() => {
     const field = stage.current!
@@ -139,8 +141,23 @@ export function Hero() {
     }
   }, [])
   useEffect(() => { playback.current(paused) }, [paused])
+  useEffect(() => {
+    const playOnce = () => {
+      const audio = sound.current
+      if (!audio || soundPlayed) return
+      audio.currentTime = 0
+      void audio.play().then(() => setSoundPlayed(true)).catch(() => {})
+    }
+    window.addEventListener('pointerdown', playOnce, { once: true })
+    window.addEventListener('keydown', playOnce, { once: true })
+    return () => {
+      window.removeEventListener('pointerdown', playOnce)
+      window.removeEventListener('keydown', playOnce)
+    }
+  }, [soundPlayed])
 
   return <section className="hero gutter" aria-label="Ambady Motors workshop">
+    <audio ref={sound} src="/engine-start.wav" preload="auto" />
     <div className="flight-mask" aria-hidden="true">
       <div className="flight" ref={stage}>
         {rays.map(([,,asset], i) => <div key={i} className="tile" style={position(i, phase(i))}>
@@ -157,6 +174,7 @@ export function Hero() {
         </svg>
         Engineered in Thiruvampady, Alappuzha
       </span>
+      {!soundPlayed && <span className="sound-hint" aria-hidden="true">Tap anywhere to hear the start</span>}
       <button className="motion-switch circle" aria-label={paused ? 'Play animation' : 'Pause animation'} onClick={() => setPaused(!paused)}>
         <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
           <path d={paused ? 'M4 1L15 8 4 15Z' : 'M3 2h3v12H3zm7 0h3v12h-3z'}/>
