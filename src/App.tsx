@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Analytics } from '@vercel/analytics/react'
 import { divisions, groups, maps, number, phone, processSteps, type Panel } from './lib/workshop'
 import { useChoreography } from './lib/useChoreography'
 import { Arrow, Brand, Drawing, Photo } from './components/Elements'
@@ -123,5 +124,6 @@ export default function App() {
     </main>
     <Footer book={book} />
     <Drawer panel={panel} open={open} selection={selection} />
+    <Analytics />
   </div>
 }
